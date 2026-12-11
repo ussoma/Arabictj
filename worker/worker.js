@@ -1,7 +1,8 @@
 /* Arabictj Worker (Cloudflare): субтитрҳои YouTube ва AI
    Маҳфилҳо (Settings → Variables):
      ANTHROPIC_API_KEY  — калиди API (Secret)
-     ALLOWED_ORIGIN     — масалан https://ussoma.github.io  (ихтиёрӣ, барои ҳифзи калид) */
+     ALLOWED_ORIGIN     — масалан https://ussoma.github.io  (ихтиёрӣ, барои ҳифзи калид)
+   Binding (Settings → Bindings → Workers AI): ном  AI   — барои субтитрҳои аудио (Whisper, ройгон то ҳадди муайян) */
 const MODELS={quick:'claude-haiku-5-5',default:'claude-sonnet-5-5',complex:'claude-sonnet-5-5'};
 export default {
   async fetch(req, env) {
@@ -13,7 +14,20 @@ export default {
     if (env.ALLOWED_ORIGIN && origin && origin !== env.ALLOWED_ORIGIN) return json({ error: 'origin' }, 403);
     const url = new URL(req.url);
     try {
-      if (url.pathname === '/ping') return json({ ok: true, ai: !!env.ANTHROPIC_API_KEY });
+      if (url.pathname === '/ping') return json({ ok: true, ai: !!env.ANTHROPIC_API_KEY, whisper: !!env.AI });
+      if (url.pathname === '/transcribe' && req.method === 'POST') {
+        if (!env.AI) return json({ error: 'Workers AI (binding AI) нест' }, 500);
+        const bytes = new Uint8Array(await req.arrayBuffer());
+        if (bytes.length > 8 * 1024 * 1024) return json({ error: 'қисм калон аст' }, 413);
+        let b64 = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) b64 += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        b64 = btoa(b64);
+        let out;
+        try { out = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: b64, language: 'ar', task: 'transcribe', vad_filter: true }); }
+        catch (e) { out = await env.AI.run('@cf/openai/whisper', { audio: [...bytes] }); }
+        const segments = (out.segments || []).map(s => ({ start: s.start, end: s.end, text: s.text }));
+        return json({ text: out.text || '', segments });
+      }
       if (url.pathname === '/captions') return json(await captions(url.searchParams.get('v'), url.searchParams.get('lang') || 'ar'));
       if (url.pathname === '/ai' && req.method === 'POST') {
         if (!env.ANTHROPIC_API_KEY) return json({ error: 'ANTHROPIC_API_KEY нест' }, 500);
