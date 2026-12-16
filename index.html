@@ -1121,13 +1121,17 @@ $('#dFilt').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{dF=c.dataset.f;$
 const item=w=>`<button class="it" data-id="${esc(w.id)}"><span><b>${esc(w.tg)}</b><span class="mute">${esc(w.extra||GROUPS[w.g]||'')}</span></span><span class="ar">${esc(w.ar)}</span></button>`;
 function bindItems(root){root.querySelectorAll('.it[data-id]').forEach(b=>b.onclick=()=>openWord(byId(b.dataset.id)))}
 /* ---------- луғати 8-ҷилда (арабӣ–тоҷикӣ) ---------- */
+const ABBR={'ниг':'нигаред','гиёш':'гиёҳшиносӣ','лафз':'лафзан','ҷом':'исми ҷамъ','хим':'химия','зарб':'зарбулмасал','тиб':'тиб','маҷҳ':'маҷҳул','маҷ':'маҷозан','фалс':'фалсафа','даст':'дастури забон','таър':'таърих','мас':'масалан','гуфт':'гуфтугӯӣ','низом':'низомӣ','дин':'динӣ','андш':'андомшиносӣ','ҳол':'ҳолати','дуг':'дугона','ҷонвш':'ҷонваршиносӣ','риёз':'риёзӣ','кӯҳ':'кӯҳна','мус':'мусиқӣ','алф':'тартиби алифбо','барқ':'барқ','тех':'техника','маъд':'маъданшиносӣ','ситш':'ситорашиносӣ','иқт':'иқтисод','варз':'варзиш','ҷоп':'чоп','мухт':'мухтасар','муар':'муарраб','ҷонш':'ҷонишин','асот':'асотир','ҳуқ':'ҳуқуқ','қарт':'қартабозӣ','мех':'механика','савт':'савтиёт','адш':'адабиётшиносӣ','меъм':'меъморӣ','дип':'дипломатия','мақ':'мақол','ҷ':'ҷамъ','з':'занона','м':'мардона','к':'кард','ш':'шуд','б':'буд'};
+const TJL='А-Яа-яЁёӢӣӮӯҲҳҚқҒғҶҷ';
+const ABBR_RE=new RegExp('(^|[^'+TJL+'])('+Object.keys(ABBR).sort((a,b)=>b.length-a.length).join('|')+')\\.(?!['+TJL+'])','g');
+const expAbbr=t=>String(t||'').replace(/ва ғ\./g,'ва ғайра').replace(ABBR_RE,(m,a,k)=>a+ABBR[k]);
 let dSrc=load('ab_dsrc','big');
-const BIG={vols:[1],ver:'1',data:null,loading:null,hits:[],shown:0};
+const BIG={vols:[1],ver:'2',data:null,loading:null,hits:[],shown:0};
 function bigLoad(){
   if(BIG.data)return Promise.resolve(BIG.data);
   return BIG.loading||(BIG.loading=(async()=>{const out=[];
     for(const v of BIG.vols){const r=await fetch(`dict/v${v}.json?v=${BIG.ver}`);if(!r.ok)throw new Error('http '+r.status);const j=await r.json();
-      j.e.forEach(([r0,w,t,p])=>{const toks=(w.replace(/^\s*(?:(?:I|II|III|IV|V|VI|VII|VIII|IX|X|І|ІІ|ІІІ|ІV)\s+)?(?:\([^)]*\)\s*)?(?:(?:I|II|III|IV|V)\s+)?/,'').match(/[ء-يً-ْٰ]+/g)||[]);const ws=(w.match(/[ء-يً-ْٰ]+/g)||[]).map(norm).filter(x=>x.length);out.push({r:r0,w,t,p,v,ws,h:toks[0]||'',hk:norm(toks[0]||''),rk:norm(r0),tl:t.toLowerCase(),tn:norm(t)})})}
+      j.e.forEach(([r0,w,t,p])=>{const toks=(w.replace(/^\s*(?:(?:I|II|III|IV|V|VI|VII|VIII|IX|X|І|ІІ|ІІІ|ІV)\s+)?(?:\([^)]*\)\s*)?(?:(?:I|II|III|IV|V)\s+)?/,'').match(/[ء-يً-ْٰ]+/g)||[]);const ws=(w.match(/[ء-يً-ْٰ]+/g)||[]).map(norm).filter(x=>x.length);t=expAbbr(t);out.push({r:r0,w,t,p,v,ws,h:toks[0]||'',hk:norm(toks[0]||''),rk:norm(r0),tl:t.toLowerCase(),tn:norm(t)})})}
     BIG.data=out;return out})().catch(e=>{BIG.loading=null;throw e}));
 }
 const arWrap=s=>esc(s).replace(/([؀-ۿ][؀-ۿ\s~،؟ـ]*[؀-ۿ~]|[؀-ۿ])/g,'<span class="ar">$1</span>');
@@ -1141,7 +1145,7 @@ async function bigSearch(){
   const info=$('#bigInfo');let D;try{D=await bigLoad()}catch(e){info.textContent='Луғат бор нашуд. Интернетро як бор пайваст кунед.';return}
   const q=$('#q').value.trim();$('#wcount').textContent=D.length+' калима';
   let hits;
-  if(!q){hits=D.map((_,i)=>i);info.textContent=`Ҷилди 1, ҳарфи алиф · ${D.length} калима. Калимаи арабӣ, реша ё тоҷикӣ нависед.`}
+  if(!q){hits=[];info.textContent=`Калимаи арабӣ (бо ҳаракат ё бе он), реша ё калимаи тоҷикиро нависед. Ҳоло дар луғат: ҷилди 1, ҳарфи алиф (${D.length} калима).`}
   else if(/[؀-ۿ]/.test(q)){const n=norm(q).replace(/\s+/g,' ');const n2=n.replace(/^ال/,'');const sc=[];
     D.forEach((e,i)=>{let s=9;
       if(e.hk===n||e.hk===n2)s=0;else if(e.ws.some(w=>w===n||w===n2))s=1;else if(e.rk===n.replace(/\s/g,''))s=2;else if(e.hk.startsWith(n2))s=3;else if(e.ws.some(w=>w.includes(n2)))s=4;else if(n2.length>2&&e.tn.includes(n2))s=6;
