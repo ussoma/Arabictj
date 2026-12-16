@@ -386,6 +386,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px);b
 .sheet{position:fixed;inset:auto 0 0 0;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.2);padding:14px max(4vw,16px) 96px;max-height:84vh;overflow:auto;z-index:20}
 .sheet .big{font-size:48px;line-height:1.4;text-align:center}.sheet .tr{font-size:23px;font-weight:700;color:var(--pri);text-align:center}
 .kv{display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;margin:14px 0;font-size:15px}.kv dt{color:var(--mute)}.kv dd{margin:0}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
 .more{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px;margin-top:10px;font-size:15px}
 </style>
 <div class="shade hide" id="shade"></div>
@@ -539,6 +540,35 @@ function conj(v){
  res.maful=post(tr(naq&&form!==1?'مu'+strip(mudPas)+'Fى':S.maful));
  res.masdar=(v.masdar&&v.masdar.length?v.masdar:(S.masdar||[]).map(m=>post(tr(m))));
  res.head=res.past.act[0];res.headMud=res.mud.marfu.act[0];
+ // сарфи сағир: 12 шакли асосӣ
+ const P=t=>t?post(tr(t)):'';const isMud=type==='muzaaf';
+ let zm,ala=[],taf='',tafF='';
+ if(form===1){
+  zm=naq?'مa1o2Fى':hol?((W==='i'||e==='ي')?'مa1iي3n':'مa1aا3n'):((W==='i'||f==='و')?'مa1o2i3n':'مa1o2a3n');
+  ala=naq?['مi1o2aاةn','مi1o2Fى']:['مi1o2a3n','مi1o2a3aةn','مi1o2aا3n'];
+  taf=naq?'ءa1o2aى':'ءa1o2a3u';tafF=(naq||isMud)?'':'1u2o3aى';
+ }
+ const S2=[];const add=(k,tg,val)=>{if(val&&String(val).trim())S2.push([k,tg,val])};
+ add('الماضي','Мозӣ (маълум)',res.past.act[0]);
+ add('المضارع','Музореъ (маълум)',res.mud.marfu.act[0]);
+ add('المصدر','Масдар',res.masdar.join('، '));
+ add('اسم الفاعل','Исми фоъил',res.fail);
+ add('الماضي المجهول','Мозии маҷҳул',res.past.pas[0]);
+ add('المضارع المجهول','Музореъи маҷҳул',res.mud.marfu.pas[0]);
+ add('اسم المفعول','Исми мафъул',res.maful);
+ add('الأمر','Амр',res.amr[0]);
+ add('النهي','Наҳй','لَا '+res.mud.majzum.act[6]);
+ add('الجحد','Ҷаҳд (инкор бо لَمْ)','لَمْ '+res.mud.majzum.act[0]);
+ add('النفي','Нафй (инкор)','لَا '+res.mud.marfu.act[0]+' · مَا '+res.past.act[0]);
+ add('اسم الزمان والمكان','Исми замон ва макон',form===1?P(zm):res.maful);
+ add('اسم الآلة','Исми олат',form===1?ala.map(P).join('، '):'');
+ add('اسم التفضيل','Исми тафзил',form===1?P(taf)+(tafF?' · '+P(tafF):''):(res.masdar[0]?'أَكْثَرُ '+String(res.masdar[0]).replace(/[\u064C\u064D\u064B]$/,'')+'ًا':''));
+ res.saghir=S2;
+ const sub={misol:f==='و'?'вовӣ':'йоӣ',ajwaf:e==='و'?'вовӣ':'йоӣ',naqis:l==='و'?'вовӣ':'йоӣ'}[type];
+ const weak=[...r].map((x,i)=>'وي'.includes(x)?['фо','айн','лом'][i]:null).filter(Boolean);
+ res.typeDetail=(type==='naqis'&&'وي'.includes(f))?'Лафифи мафрӯқ (фо ва лом иллат)':(type==='naqis'&&'وي'.includes(e))?'Лафифи мақрун (айн ва лом иллат)':
+   (res.typeLabel+(sub?' — '+sub:'')+(type==='mahmuz'?' — ҳамза дар '+['фо','айн','лом'][r.indexOf('ء')]:''));
+ res.letters=`Сулосӣ (3 ҳарфи реша) · ${form===1?'муҷаррад':'мазид фиҳ'} · ${weak.length?'ҳарфи иллат: '+weak.join(', '):'саҳеҳ (бе ҳарфи иллат)'}${r.includes('ء')?' · бо ҳамза':''}`;
  res.babLabel=form===1?`Боби ${BABS[bab]?.[0]||''} (${BABS[bab]?.[1]||''})`:`Боби ${FORMS[form][1]} (${FORMS[form][0]})`;
  return res}
 return{conj,BABS,FORMS,TYPES,classify,normR}})();
@@ -834,12 +864,122 @@ function openWord(w){
   bindSheet(w);
   const tc=$('#toConj');if(tc)tc.onclick=()=>{const n=norm(w.ar);const v=allV().find(x=>norm(C(x).head)===n);closeSheet();if(v)openVerb(v);else{go('verb');$('#vq').value=strip(w.ar);vSearch()}};
 }
+/* ---------- офлайн таҳлилгари сарфӣ (луғати Arramooz + муҳаррики тасриф) ---------- */
+const MORPH=(()=>{
+  let D=null,loading=null,rootIdx=null,nounIdx=null;
+  const bare=s=>String(s||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ؤئ]/g,'ء').replace(/ى/g,'ي').replace(/ة/g,'ه');
+  const TN={m:'Масдар',f:'Исми фоъил',o:'Исми мафъул',s:'Сифати мушаббаҳа',b:'Сиғаи муболаға',t:'Исми тафзил',n:'Исми мансуб',j:'Исм (ҷомид)',a:'Исми олат',r:'Исми марра',mm:'Масдари мимӣ'};
+  async function load(){if(D)return D;if(loading)return loading;
+    loading=(async()=>{let d=await IDB.get('morph:v2');if(!d){const r=await fetch('data_morph.json');d=await r.json();await IDB.put('morph:v2',d)}
+      rootIdx=new Map();nounIdx=new Map();
+      const addR=(r,k,i)=>{let e=rootIdx.get(r);if(!e)rootIdx.set(r,e={v:[],n:[]});e[k].push(i)};
+      d.v.forEach((v,i)=>addR(v[1],'v',i));
+      d.n.forEach((n,i)=>{addR(n[1],'n',i);const k=bare(n[0]);(nounIdx.get(k)||nounIdx.set(k,[]).get(k)).push([i,'s']);
+        String(n[4]).split(/[;،,]/).forEach(p=>{p=bare(p).trim();if(p)(nounIdx.get(p)||nounIdx.set(p,[]).get(p)).push([i,'p'])})});
+      // феълҳои худи барнома (бо маънои тоҷикӣ)
+      allV().forEach(v=>{const r=[...v.root].map(SRF.normR).join('');addR(r,'v','x:'+v.id)});
+      D=d;return d})();
+    return loading}
+  const PRO=[['و','ва'],['ف','фа'],['ب','бо/ба'],['ل','ли/барои'],['ك','мисли'],['س','оянда (сa)']];
+  const ENC=['هما','هم','هن','ها','ه','كما','كم','كن','ك','ني','نا','ي'];
+  function splits(w,tm){const out=[];
+    const pre=[['',[]]];
+    for(const[a] of [['و'],['ف']])if(w.startsWith(a))pre.push([a,[a]]);
+    const pre2=[];for(const[p,l] of pre){pre2.push([p,l]);const rest=w.slice(p.length);for(const b of ['ب','ل','ك','س'])if(rest.startsWith(b))pre2.push([p+b,l.concat(b)])}
+    const pre3=[];for(const[p,l] of pre2){pre3.push([p,l,false]);const rest=w.slice(p.length);if(rest.startsWith('ال'))pre3.push([p+'ال',l.concat('ال'),true]);if(l[l.length-1]==='ل'&&rest.startsWith('ل'))pre3.push([p+'ل',l.concat('ال'),true])}
+    for(const[p,l,def] of pre3){const rest=w.slice(p.length);
+      const sufs=[['',null]];for(const e of ENC)if(rest.endsWith(e)&&rest.length-e.length>=2&&!(tm&&e==='ه'))sufs.push([e,e]);
+      for(const[e,en] of sufs){let st=rest.slice(0,rest.length-e.length);if(en&&/تمو$/.test(st))st=st.slice(0,-1);if(st.length>=2)out.push({stem:st,pre:l,enc:en,def})}}
+    return out}
+  function roots(st){const L=[...st].slice(0,9);const opt=c=>c==='ا'?['و','ي','ء']:c==='ي'?['ي','و']:c==='و'?['و','ي']:c==='ء'?['ء']:[c];
+    const R=new Set();const n=L.length;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+      for(let k=j+1;k<n;k++)for(const a of opt(L[i]))for(const b of opt(L[j]))for(const c of opt(L[k]))R.add(a+b+c);
+      for(const a of opt(L[i]))for(const b of opt(L[j])){R.add(a+b+b);for(const w of ['و','ي']){R.add(a+w+b);R.add(a+b+w);R.add(w+a+b)}}}
+    return[...R].filter(r=>rootIdx.has(r))}
+  const PL=['ӯ (м.)','он ду (м.)','онҳо (м.)','ӯ (з.)','он ду (з.)','онҳо (з.)','ту (м.)','шумо ду','шумо (м.)','ту (з.)','шумо ду','шумо (з.)','ман','мо'];
+  const fcache=new Map();
+  function verbObj(ref){if(typeof ref==='string'&&ref.startsWith('x:')){const v=allV().find(x=>'x:'+x.id===ref);return v?{...v,lex:false}:null}
+    const v=D.v[ref];return{id:'lx'+ref,root:v[1],form:v[2],bab:v[3]||'au',t:!!v[4],tg:'',masdar:null,flags:'',lexVoc:v[0]}}
+  function masdarsFor(c,root){const h=bare(c.head);return [...new Set(D.n.filter(n=>n[2]==='m'&&n[1]===root&&n[7]!=='p'&&bare(n[3])===h).sort((a,b)=>(b[8]||0)-(a[8]||0)).map(n=>n[0]))].slice(0,4)}
+  function forms(ref){if(fcache.has(ref))return fcache.get(ref);const v=verbObj(ref);if(!v)return null;let c;try{c=SRF.conj(v);if(v.form===1&&!(v.masdar&&v.masdar.length)){v.masdar=masdarsFor(c,v.root);if(v.masdar.length)c=SRF.conj(v)}}catch(e){fcache.set(ref,null);return null}
+    if(!v.tg){const m=allV().find(x=>x.form===v.form&&[...x.root].map(SRF.normR).join('')===v.root&&(v.form>1||x.bab===v.bab))||allV().find(x=>x.form===v.form&&[...x.root].map(SRF.normR).join('')===v.root);if(m)v.tg=m.tg;else{const h=findAr(c.head);if(h)v.tg=h.tg}}
+    const F=[];const P=(arr,lab)=>arr.forEach((x,p)=>F.push([bare(x),lab+', '+PL[p],x]));
+    P(c.past.act,'Мозӣ, маълум');P(c.past.pas,'Мозӣ, маҷҳул');
+    for(const[m,ml] of [['marfu','Музореъ'],['mansub','Музореъи мансуб'],['majzum','Музореъи маҷзум']]){P(c.mud[m].act,ml+', маълум');P(c.mud[m].pas,ml+', маҷҳул')}
+    c.amr.forEach((x,i)=>F.push([bare(x),'Амр, '+PL[i+6],x]));
+    F.push([bare(c.fail),'Исми фоъил',c.fail]);F.push([bare(c.maful),'Исми мафъул',c.maful]);
+    const o={v,c,F};fcache.set(ref,o);return o}
+  async function analyze(word){await load();const w=bare(word);const res=[];const seen=new Set();
+    const tm=/ة$/.test(String(word).replace(/[\u064B-\u0652\u0670\u0640]/g,''));for(const sp of splits(w,tm)){
+      // исм
+      const stems=[[sp.stem,'']];
+      for(const[s,lab] of [['ون','ҷамъи музаккари солим'],['ين','ҷамъ/мусанно'],['ات','ҷамъи муаннаси солим'],['ان','мусанно'],['تان','мусанно (з.)'],['تين','мусанно (з.)']])if(sp.stem.endsWith(s)&&sp.stem.length-s.length>=2){stems.push([sp.stem.slice(0,-s.length),lab]);stems.push([sp.stem.slice(0,-s.length)+'ه',lab])}
+      if(sp.enc&&sp.stem.endsWith('ت'))stems.push([sp.stem.slice(0,-1)+'ه','']);
+      for(const[st,lab] of stems){for(const[i,kind] of nounIdx.get(st)||[]){const key='n'+i;if(seen.has(key))continue;seen.add(key);
+        const n=D.n[i];res.push({kind:'n',i,n,num:kind==='p'?'ҷамъи мукассар':lab,sp,score:100-10*sp.pre.length-(sp.enc?10:0)-(lab?5:0)+(kind==='s'?5:0)-(n[7]==='p'?15:0)+(n[8]||0)})}}
+      // феъл
+      for(const r of roots(sp.stem)){const e=rootIdx.get(r);for(const ref of e.v){const o=forms(ref);if(!o)continue;
+        for(const[f,lab,full] of o.F)if(f===sp.stem){const key='v'+o.c.head+o.v.form+lab;if(seen.has(key))continue;seen.add(key);
+          const fq=typeof ref==='number'?(D.v[ref][5]||0):40;res.push({kind:'v',ref,o,lab,full,sp,score:100-10*sp.pre.length-(sp.enc?10:0)+(o.v.lex===false?15:0)+(o.v.form===1?8:0)-(/маҷҳул/.test(lab)?8:0)-(/Исми/.test(lab)?6:0)+fq})}}}
+    }
+    res.sort((a,b)=>b.score-a.score);
+    // як феъл як бор
+    const out=[];const vs=new Set();for(const x of res){if(x.kind==='v'){const k=x.o.c.head+'|'+x.o.v.form;if(vs.has(k)){x.dup=true}vs.add(k)}if(!x.dup)out.push(x)}
+    const best=out.length?out[0].score:0;return out.filter(x=>x.score>=best-25).slice(0,3)}
+  return{load,analyze,bare,TN,masdarsFor,verbObj,forms,ready:()=>!!D}
+})();
+
+const CLI={'و':'و — пайвандаки «ва»','ف':'ف — «пас, баъд»','ب':'ب — пешоянди «бо, ба, дар»','ل':'ل — «барои, аз они»','ك':'ك — «мисли, монанди»','س':'س — нишонаи замони оянда','ال':'ال — ҳарфи таъриф (артикл)'};
+const ENCT={'ه':'ـه — ӯро / -аш (мард)','ها':'ـها — ӯро / -аш (зан)','هما':'ـهما — он дуро / -ашон','هم':'ـهم — онҳоро / -ашон (м.)','هن':'ـهن — онҳоро / -ашон (з.)','ك':'ـك — туро / -ат','كما':'ـكما — шумо дуро','كم':'ـكم — шуморо / -атон (м.)','كن':'ـكن — шуморо / -атон (з.)','ي':'ـي — -ам (ман)','ني':'ـني — маро','نا':'ـنا — моро / -амон'};
+function saghirTable(c){return`<table class="ctab"><tbody>${c.saghir.map(([ar,tg,val])=>`<tr><td class="pl">${esc(tg)}<div class="ar" style="font-size:14px">${esc(ar)}</div></td><td class="fm ar" data-s="${esc(val)}" style="font-size:23px">${esc(val)}</td></tr>`).join('')}</tbody></table>`}
+function verbCard(x){const c=x.o.c,v=x.o.v;
+  return`<div class="mcard"><div class="ar" style="font-size:30px;text-align:center">${esc(c.head)} — ${esc(c.headMud)}</div>
+  ${v.tg?`<div class="tr">${esc(v.tg)}</div>`:''}
+  <div class="tags"><span class="tag">Феъл</span><span class="tag">${esc(c.babLabel)}</span><span class="tag">${esc(c.typeDetail)}</span><span class="tag">${v.t?'Мутааддӣ':'Лозим'}</span></div>
+  <p class="mute" style="text-align:center;margin:4px 0">${esc(c.letters)} · реша: <span class="ar">${esc([...v.root].join(' '))}</span></p>
+  <p style="text-align:center;margin:6px 0"><b>Дар матн:</b> ${esc(x.lab)} — <span class="ar" style="font-size:22px">${esc(x.full)}</span></p>
+  ${clitics(x.sp)}
+  <h3 style="margin:14px 0 4px">Сарфи сағир (12 шакл)</h3>${saghirTable(c)}
+  <div class="row" style="margin-top:10px"><button class="btn" data-conj="1">Тасрифи пурра →</button><button class="btn ghost" data-card="1">+ Флешкорт</button></div></div>`}
+function clitics(sp){const L=[...sp.pre.map(p=>CLI[p]),sp.enc?ENCT[sp.enc]:null].filter(Boolean);return L.length?`<p class="mute" style="text-align:center;margin:4px 0">Пешванд/пасванд: ${L.map(esc).join(' · ')}</p>`:''}
+function nounCard(x){const n=x.n;const pl=String(n[4]).split(/[;،]/).filter(Boolean);
+  const vref=n[3]?D_verbByVoc(n[3],n[1]):null;
+  const h=findAr(n[0]);
+  return`<div class="mcard"><div class="ar" style="font-size:32px;text-align:center">${esc(n[0])}</div>${h?`<div class="tr">${esc(h.tg)}</div>`:''}
+  <div class="tags"><span class="tag">${esc(MORPH.TN[n[2]]||'Исм')}</span>${n[6]==='f'?'<span class="tag">Муаннас</span>':''}${x.num?`<span class="tag">${esc(x.num)}</span>`:''}</div>
+  <dl class="kv"><dt>Реша</dt><dd class="ar" style="text-align:start;font-size:21px">${esc([...n[1]].join(' '))}</dd>
+  <dt>Танҳо (муфрад)</dt><dd class="ar" style="text-align:start;font-size:23px">${esc(n[5]||n[0])}</dd>
+  ${pl.length?`<dt>Ҷамъ</dt><dd class="ar" style="text-align:start;font-size:23px">${esc(pl.join('، '))}</dd>`:''}
+  ${n[3]?`<dt>Аз феъли</dt><dd class="ar" style="text-align:start;font-size:23px">${esc(n[3])}</dd>`:''}</dl>
+  ${clitics(x.sp)}
+  ${vref!=null?`<button class="btn" data-vref="${vref}" style="width:100%">Сарфи сағири феъли «${esc(n[3])}» →</button><div class="vsub"></div>`:''}</div>`}
+function D_verbByVoc(voc,root){const b=MORPH.bare(voc);const st=MORPH.ready()?null:null;const d=window.__morphD;if(!d)return null;for(let i=0;i<d.v.length;i++)if(d.v[i][1]===root&&MORPH.bare(d.v[i][0])===b)return i;return null}
 async function lookupCtx(word,ctx){
+  curW={ar:word,tg:''};
+  openSheet(`<div class="big ar">${esc(word)}</div><div id="mOut"><p style="text-align:center"><span class="spin"></span> Таҳлили сарфӣ…</p></div><div id="aiPart"></div>`);
+  let A=[];try{A=await MORPH.analyze(word);window.__morphD=window.__morphD||(await MORPH.load())}catch(e){$('#mOut').innerHTML='<p class="mute">Луғати сарфӣ бор нашуд. Интернетро як бор пайваст кунед.</p>'}
+  const box=$('#mOut');if(!box)return;
+  if(!A.length){const h=findAr(word);box.innerHTML=h?`<div class="tr">${esc(h.tg)}</div>`:'<p class="mute" style="text-align:center">Ин калима дар луғати сарфӣ ёфт нашуд (шояд исми хос ё ҳарф аст).</p>'}
+  else{box.innerHTML=(A.length>1?`<div class="chips" id="mTabs">${A.map((x,i)=>`<button class="chip ${i?'':'on'}" data-i="${i}">${i+1}. ${esc(x.kind==='v'?x.o.c.head:x.n[0])}</button>`).join('')}</div>`:'')+`<div id="mBody"></div>`;
+    const show=i=>{const x=A[i];$('#mBody').innerHTML=x.kind==='v'?verbCard(x):nounCard(x);bindCard(x);if(x.kind==='v')curW={ar:x.o.c.head,tg:x.o.v.tg||''};else curW={ar:x.n[0],tg:''}};
+    show(0);const T=$('#mTabs');if(T)T.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{T.querySelectorAll('.chip').forEach(z=>z.classList.toggle('on',z===b));show(+b.dataset.i)})}
+  const ap=$('#aiPart');if(sample&&ap){ap.innerHTML=`<button class="btn ghost" id="aiAn" style="width:100%;margin-top:12px">Тарҷума ва иъроб дар ҳамин ҷумла (AI)</button><div id="ctxOut"></div>`;$('#aiAn').onclick=()=>{$('#aiAn').remove();lookupAI(word,ctx)}}
+}
+function bindCard(x){const B=$('#mBody');
+  B.querySelectorAll('.fm').forEach(td=>td.onclick=()=>say(td.dataset.s));
+  const cj=B.querySelector('[data-conj]');if(cj)cj.onclick=()=>{closeSheet();openVerb(x.o.v)};
+  const cd=B.querySelector('[data-card]');if(cd)cd.onclick=()=>{const c=x.o.c;const w=ensureWord({ar:c.head,tg:x.o.v.tg||'',root:[...x.o.v.root].join(' '),extra:'ҳоз. '+c.headMud,g:'v'});if(!sets.length)sets.push({name:'Калимаҳои ман',ids:[]});if(!sets[0].ids.includes(w.id))sets[0].ids.push(w.id);store('ab_sets',sets);cd.textContent='✓ Илова шуд'};
+  const vr=B.querySelector('[data-vref]');if(vr)vr.onclick=()=>{const o=MORPH.forms(+vr.dataset.vref);if(!o)return;vr.remove();const sub=B.querySelector('.vsub');sub.innerHTML=verbCard({o,lab:'феъли асл',full:o.c.head,sp:{pre:[],enc:null}});
+    sub.querySelectorAll('.fm').forEach(td=>td.onclick=()=>say(td.dataset.s));const cj2=sub.querySelector('[data-conj]');if(cj2)cj2.onclick=()=>{closeSheet();openVerb(o.v)};const cd2=sub.querySelector('[data-card]');if(cd2)cd2.remove()};
+}
+
+async function lookupAI(word,ctx){
   const hit=findAr(word);curW={ar:word,tg:hit?.tg||''};
   const key='v2|'+word+'|'+ctx.slice(0,80);
-  openSheet(`<div class="big ar">${esc(word)}</div>${hit?`<div class="tr">${esc(hit.tg)}</div><p class="mute" style="text-align:center">Аз луғат</p>`:''}<div id="ctxOut"><p style="text-align:center"><span class="spin"></span> Таҳлил дар матн…</p></div>`);
+  if(!$('#ctxOut'))return;$('#ctxOut').innerHTML='<p style="text-align:center"><span class="spin"></span> Таҳлил бо AI…</p>';
   if(cache[key])return showCtx(cache[key]);
-  if(!sample){$('#ctxOut').innerHTML=hit?'':noAI;if(hit)openWord(hit);return}
+  if(!sample){$('#ctxOut').innerHTML=noAI;return}
   try{
     const d=await sample.json(`Ту муаллими забони арабӣ барои тоҷикзабонон ҳастӣ. Калимаи «${word}»-ро дар ин ҷумла таҳлил кун: «${ctx.slice(0,700)}».
 Ҳамаи шарҳҳоро ба забони тоҷикӣ (кириллӣ) навис. Агар калима ҳарф ё ҷонишин бошад, майдонҳои нолозимро "" гузор. Фақат JSON:
