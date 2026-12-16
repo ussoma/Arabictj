@@ -123,7 +123,9 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px);b
     <div class="rd-top"><button class="btn ghost" id="backLib">←</button><div style="flex:1;min-width:0"><b id="rTitle" class="ar" style="font-size:20px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b><span class="mute" id="rPage"></span></div>
       <button class="btn ghost sz" id="tocBtn" aria-label="Мундариҷа">☰</button><button class="btn ghost sz" id="fMinus" aria-label="Хурдтар">A−</button><button class="btn ghost sz" id="fPlus" aria-label="Калонтар">A+</button></div>
     <div id="rLoad"></div>
+    <div class="phr-tip"><button class="chip" id="phrBtn" aria-pressed="false">Тарҷумаи ибора</button><span class="mute" id="phrHint">Ба калима ангушт занед — маънои он. Барои тарҷумаи ибора ин тугмаро пахш кунед.</span></div>
     <div id="page" class="rd-page ar"></div>
+    <div class="phr-bar hide" id="phrBar"><div class="ar" id="phrTxt"></div><div class="row nw"><button class="btn" id="phrGo">Тарҷума кардан</button><button class="btn ghost" id="phrX">Бекор</button></div></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="trPage">Тарҷумаи тамоми саҳифа</button><button class="btn ghost" id="readAll">🔊 Хондан</button><button class="btn ghost" id="dlBook">⬇ Тамоми китоб</button><button class="x" id="delText" aria-label="Нест кардан">🗑</button></div>
     <div id="trOut" class="trbox hide"></div>
     <div class="pnav"><button class="btn ghost" id="pPrev">→ Пеш</button><input type="range" id="pRange" min="0" max="0" value="0" aria-label="Саҳифа"><button class="btn ghost" id="pNext">Баъд ←</button></div>
@@ -473,6 +475,9 @@ input[type=text]:focus,input[type=search]:focus,textarea:focus{border-color:var(
 /* луғат */
 .it{border-bottom:1px solid var(--line)}.it:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
 .it>.ar{color:var(--pri)}.it .cl .ar{color:inherit}
+.phr-tip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.phr-tip .mute{font-size:13px;flex:1;min-width:12em}
+.w.sel{background:color-mix(in srgb,var(--acc) 28%,transparent);border-radius:4px}
+.phr-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:8;margin-top:10px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(12,20,48,.18);display:grid;gap:10px}.phr-bar .ar{font-size:22px;line-height:1.6;max-height:5.2em;overflow:auto}
 .add.on{background:transparent;color:var(--pri);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pri) 45%,transparent)}
 .sheet .big{color:var(--pri)}.sheet .tr{color:var(--ink)}
 .kv dt{color:var(--mute)}
@@ -811,7 +816,24 @@ function sentenceOf(btn){
   const ends=['.','۝','؟','!'].map(c=>t.indexOf(c,i)).filter(x=>x>0);const R=ends.length?Math.min(...ends):t.length;
   return t.slice(L,R+1).replace(/^[.،۝\s]+/,'').slice(0,400);
 }
+const PH={on:false,a:null,b:null};
+function phrSet(on){PH.on=on;PH.a=PH.b=null;$('#phrBtn').classList.toggle('on',on);$('#phrBtn').setAttribute('aria-pressed',on);document.querySelectorAll('#page .w.sel').forEach(x=>x.classList.remove('sel'));$('#phrBar').classList.add('hide');
+  $('#phrHint').textContent=on?'Ба калимаи аввал, баъд ба калимаи охири ибора ангушт занед.':'Ба калима ангушт занед — маънои он. Барои тарҷумаи ибора ин тугмаро пахш кунед.'}
+function phrWords(){const ws=[...document.querySelectorAll('#page .w')];let i=ws.indexOf(PH.a),j=ws.indexOf(PH.b<0?PH.a:PH.b||PH.a);if(i>j)[i,j]=[j,i];return ws.slice(i,j+1)}
+function phrPick(w){if(!PH.a||PH.b){PH.a=w;PH.b=null}else PH.b=w;
+  document.querySelectorAll('#page .w.sel').forEach(x=>x.classList.remove('sel'));const ws=phrWords();ws.forEach(x=>x.classList.add('sel'));
+  $('#phrTxt').textContent=ws.map(x=>x.textContent).join(' ');$('#phrBar').classList.remove('hide')}
+async function bigGloss(word){word=String(word).replace(/[^\u0621-\u064A\u064B-\u0652\u0670]/g,'');if(!word)return null;let D;try{D=await bigLoad()}catch(e){return null}const n=norm(word);const cands=[n,n.replace(/^(وال|فال|بال|كال|لل|ال)/,''),n.replace(/^[وفبلك]/,''),n.replace(/^[وف]?(ال)?/,'').replace(/(ها|هم|هما|هن|كم|كما|كن|نا|ني|ه|ك|ي)$/,'')];
+  for(const c of cands){if(!c)continue;const e=D.find(x=>x.hk===c)||D.find(x=>x.ws.includes(c));if(e)return{w:e.h,t:e.t}}
+  const s=findAr(word);return s?{w:s.ar,t:s.tg}:null}
+$('#phrBtn').onclick=()=>phrSet(!PH.on);$('#phrX').onclick=()=>phrSet(true);
+$('#phrGo').onclick=async()=>{const txt=$('#phrTxt').textContent.trim();if(!txt)return;const ctx=$('#page').dataset.ctx||'';
+  openSheet(`<div class="big ar" style="font-size:30px">${esc(txt)}</div><div id="phrOut" class="bigt"><span class="spin"></span></div>`);const o=$('#phrOut');
+  if(sample){try{await sample(`Танҳо ҳамин порчаи арабиро ба тоҷикии адабӣ (кириллӣ) дақиқ тарҷума кун — на камтар, на зиёдтар аз он, ки дода шудааст. Агар порча ҷумлаи нопурра бошад, ҳамон қадарашро тарҷума кун. Бе шарҳ, бе markdown.\n\nПорча: ${txt}\n\nБарои фаҳмидани маъно (тарҷума накун): ${ctx.slice(0,1500)}`,{onText:({text})=>{o.textContent=text}})}catch(e){o.textContent=aiErr(e)}return}
+  const ws=txt.split(/\s+/).filter(Boolean);const rows=[];for(const w of ws){const g=await bigGloss(w);rows.push(`<div class="it" style="cursor:default"><span style="min-width:0"><b class="mute cl" style="color:var(--fg);font-weight:500">${g?arWrap(g.t.split(/;|\s2\)/)[0].replace(/^1\)\s*/,'')):'—'}</b></span><span class="ar">${esc(w)}</span></div>`)}
+  o.innerHTML='<p class="mute" style="margin:0 0 6px">Тарҷумаи калима ба калима аз луғат (AI пайваст нест, бинобар ин тарҷумаи пурраи ҷумла дастрас нест):</p>'+rows.join('')};
 function bindTap(root){root.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;
+  if(PH.on&&root.id==='page'){phrPick(w);return}
   document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));w.classList.add('on');
   lookupCtx(w.dataset.w,sentenceOf(w))})}
 
@@ -827,8 +849,9 @@ const IDB=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{tr
 let saved=new Set(load('ab_saved',[]));const markSaved=id=>{saved.add(id);store('ab_saved',[...saved])};
 const memo={};
 async function cached(key,url){if(memo[key])return memo[key];let d=await IDB.get(key);if(!d){const r=await fetch(url);if(!r.ok)throw new Error(r.status);d=await r.json();await IDB.put(key,d)}return memo[key]=d}
-const getMeta=id=>cached('meta:'+id,'books/'+id+'.json');
-const getPart=(id,k)=>cached('part:'+id+':'+k,'books/'+id+'.p'+k+'.json');
+const BOOKV={bukhari:2,muslim:2,abudawud:2,tirmidhi:2,nasai:2,ibnmajah:2,darimi:2,adab:2,malik:2,nawawi40:2,qudsi40:2};const bkv=id=>id+(BOOKV[id]?'@'+BOOKV[id]:'');
+const getMeta=id=>cached('meta:'+bkv(id),'books/'+id+'.json?v='+(BOOKV[id]||1));
+const getPart=(id,k)=>cached('part:'+bkv(id)+':'+k,'books/'+id+'.p'+k+'.json?v='+(BOOKV[id]||1));
 async function bookFully(id,onP){const m=await getMeta(id);for(let k=0;k<m.parts;k++){await getPart(id,k);onP&&onP(k+1,m.parts)}markSaved(id);try{navigator.storage?.persist?.()}catch(e){}}
 (async()=>{let d=await IDB.get('catalog');if(d){CAT=d;renderLib()}
   try{const r=await fetch('books/catalog.json');const f=await r.json();CAT=f;IDB.put('catalog',f);renderLib()}catch(e){if(!d)$('#libBody').innerHTML='<div class="empty">Китобҳо бор нашуданд. Пайвастро санҷед.</div>'}})();
@@ -876,7 +899,7 @@ async function showPage(i){
   if(!BK)return;PI=Math.max(0,Math.min(BK.total-1,i));const want=PI,bid=BK.id;
   $('#rPage').textContent=`Саҳифаи ${PI+1} аз ${BK.total}`;$('#pRange').max=BK.total-1;$('#pRange').value=PI;
   $('#pPrev').disabled=PI===0;$('#pNext').disabled=PI>=BK.total-1;
-  if(!BK.own&&!memo['part:'+BK.id+':'+Math.floor(PI/BK.part)])$('#rLoad').innerHTML='<p><span class="spin"></span> Боргирӣ (як бор)…</p>';
+  if(!BK.own&&!memo['part:'+bkv(BK.id)+':'+Math.floor(PI/BK.part)])$('#rLoad').innerHTML='<p><span class="spin"></span> Боргирӣ (як бор)…</p>';
   let pg;try{pg=await loadPage(PI)}catch(e){$('#rLoad').innerHTML='<p class="mute">Ин қисм боргирӣ нашуд. Интернетро санҷед.</p>';return}
   if(want!==PI||bid!==BK.id)return;$('#rLoad').innerHTML='';curPage=pg;
   const P=$('#page');P.dataset.ctx=pageText(pg);P.style.fontSize=fsize+'px';
