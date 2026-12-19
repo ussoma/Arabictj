@@ -6,18 +6,18 @@
 <title>Дуоҳои саҳеҳ</title>
 <meta name="description" content="Дуоҳо ва азкори саҳеҳ аз Қуръон ва суннат бо талаффуз ва тарҷумаи тоҷикӣ: азкори субҳ ва шом, дуоҳои ҳаррӯза, дуои рӯз ва тасбеҳ.">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f3b46">
+<meta name="theme-color" content="#1f2f5c">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  calm, reverent, uncluttered — a prayer book, not a dashboard
-   IDEA   a hand-bound book of adhkar: ivory pages, deep teal cloth, gold tooling
-   PICTURE the Arabic text of the day's dua, large, framed like an illuminated page
-   COLOUR ivory #fbf8f1 / deep teal #0f3b46 / gold #b8893a; night: ink #0c1417
+   IDEA   a night sky over an illuminated page: deep lapis, warm gold, sand paper
+   PICTURE the Arabic text of the day's dua, large, framed in gold on a lapis gradient
+   COLOUR sand #f6f3ec / lapis #1f2f5c→#33508f / gold #b8862e; night: #0d1220
    TYPE   Amiri for Arabic, Noto Sans for Tajik Cyrillic; LAYOUT one column, bottom tabs */
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0c1417);--card:light-dark(#ffffff,#132027);--soft:light-dark(#f3eee2,#17262e);--ink:light-dark(#18242a,#e9eef0);--mute:light-dark(#5f6b70,#93a3aa);--pri:light-dark(#0f3b46,#6cc3c9);--gold:light-dark(#a87a2c,#e0b55f);--line:light-dark(#e6dfcf,#24343c);--ok:light-dark(#1f7a4d,#62d39a)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0d1220);--card:light-dark(#ffffff,#161d31);--soft:light-dark(#efe8da,#1d2640);--ink:light-dark(#1b2236,#eef1f8);--mute:light-dark(#6a7084,#97a0b8);--pri:light-dark(#1f2f5c,#9db4ff);--gold:light-dark(#b8862e,#e8bf63);--line:light-dark(#e7dfcf,#273150);--ok:light-dark(#1f7a4d,#62d39a);--h1:#1f2f5c;--h2:#33508f;--shadow:0 6px 20px rgba(31,47,92,.08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -25,11 +25,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",sy
 .ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;text-align:right;line-height:2;font-size:var(--arfs,27px)}
 .tr{color:var(--pri);font-style:italic;line-height:1.6}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--pri);color:var(--bg);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--line)}
+.btn{min-height:44px;padding:0 18px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;box-shadow:0 4px 12px rgba(31,47,92,.25);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:var(--card);color:var(--pri);border:1.5px solid var(--line);box-shadow:none}
 .btn.sm{min-height:38px;padding:0 12px;font-size:14px}
 .ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;cursor:pointer;font-size:18px;color:var(--pri)}
-.ic.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.ic.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input[type=text],input[type=password],input[type=number],select,textarea{width:100%;font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
 textarea{min-height:90px;resize:vertical}
@@ -40,7 +40,7 @@ h2{font-size:19px;margin:24px 0 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
-.chip.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.chip.on{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;border-color:transparent}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -49,25 +49,25 @@ h2{font-size:19px;margin:24px 0 10px}
 
 <!-- ============ HOME ============ -->
 <style>
-.hero{background:var(--pri);color:#f6f0e2;border-radius:24px;padding:22px 18px 18px;position:relative;overflow:hidden;margin-top:6px}
-.hero::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(224,181,95,.55);border-radius:18px;pointer-events:none;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='none' stroke='%23e0b55f' stroke-opacity='.13'/%3E%3C/svg%3E");background-size:40px}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#4a67a8 0%,transparent 55%),linear-gradient(160deg,#1f2f5c 0%,#2a3f78 55%,#1a264c 100%);color:#f6f0e2;box-shadow:0 14px 34px rgba(31,47,92,.35);border-radius:24px;padding:22px 18px 18px;position:relative;overflow:hidden;margin-top:6px}
+.hero::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(232,191,99,.6);border-radius:18px;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='none' stroke='%23e8bf63' stroke-opacity='.13'/%3E%3C/svg%3E");background-size:40px}
 .hero>*{position:relative}
-.hero .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.02em;color:#e0b55f;font-weight:600}
+.hero .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.04em;color:#e8bf63;font-weight:700}
 .hero h3{margin:6px 0 10px;font-size:19px;line-height:1.3}
 .hero .ar{color:#fffaf0;font-size:calc(var(--arfs,27px) + 2px)}
-.hero .tr{color:#bfe3e5}
+.hero .tr{color:#c9d6ff}
 .hero .tg{color:#f1ebdd;margin-top:8px}
-.hero .src{font-size:13px;color:#e0b55f;margin-top:10px}
+.hero .src{font-size:13px;color:#e8bf63;margin-top:10px}
 .hero .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .hero .ic{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#f6f0e2}
-.hero .ic.on{background:#e0b55f;color:#0f3b46;border-color:#e0b55f}
-.hero .learn{background:#e0b55f;color:#0f3b46}
-.now{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-top:14px;cursor:pointer;width:100%;text-align:start}
-.now .sun{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:26px;background:var(--soft)}
+.hero .ic.on{background:#e8bf63;color:#1f2f5c;border-color:#e8bf63}
+.hero .learn{background:linear-gradient(135deg,#f0cd7a,#d9a441);color:#1f2f5c}
+.now{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);margin-top:14px;cursor:pointer;width:100%;text-align:start}
+.now .sun{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:26px;color:#fff;background:linear-gradient(135deg,#f0cd7a,#d9a441)}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
-.cat{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;min-height:92px}
-.cat .ico{font-size:22px;color:var(--gold)}
+.cat{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);cursor:pointer;text-align:start;min-height:92px}
+.cat .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2))}
 .cat b{font-size:15px;line-height:1.3}
 </style>
 <section id="v-home" class="view wrap">
@@ -84,7 +84,7 @@ h2{font-size:19px;margin:24px 0 10px}
 
 <!-- ============ ADHKAR ============ -->
 <style>
-.adk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:8px}
+.adk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:8px;box-shadow:var(--shadow);border-top:4px solid var(--gold)}
 .adk .t{font-weight:700;margin-bottom:6px}
 .tapzone{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
 .counter{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
@@ -107,16 +107,17 @@ h2{font-size:19px;margin:24px 0 10px}
 <!-- ============ DUAS ============ -->
 <style>
 .list{display:grid;gap:10px}
-.li{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;width:100%}
+.li{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);cursor:pointer;text-align:start;width:100%}
 .li .n{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--pri);flex:none}
 .li .x{flex:1;min-width:0}.li .x b{display:block;line-height:1.35}
 .li .x .ar{font-size:19px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.dua{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.dua{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--gold)}
 .dua .tg{margin-top:10px}
 .meta{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:grid;gap:4px}
 .meta b{color:var(--ink);font-weight:600}
 .grade{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);font-weight:600;font-size:13px}
 .fadl{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.player{width:100%;margin-top:12px;height:44px}
 .memo .w{color:transparent;background:var(--soft);border-radius:6px;cursor:pointer}
 .memo .w.show{color:inherit;background:none}
 </style>
@@ -130,7 +131,7 @@ h2{font-size:19px;margin:24px 0 10px}
   </div>
   <div id="duaView" class="hide">
     <div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn ghost" id="dvBack">← Бозгашт</button>
-      <div class="row"><button class="ic" id="dvMemo" title="Ҳолати ёдгирӣ" aria-label="Ҳолати ёдгирӣ">◐</button><button class="ic" id="dvSpeak" aria-label="Хондан">🔊</button><button class="ic" id="dvShare" aria-label="Мубодила">⤴</button><button class="ic" id="dvFav" aria-label="Дӯстдошта">♡</button></div></div>
+      <div class="row"><button class="ic" id="dvMemo" title="Ҳолати ёдгирӣ" aria-label="Ҳолати ёдгирӣ">◐</button><button class="ic" id="dvShare" aria-label="Мубодила">⤴</button><button class="ic" id="dvFav" aria-label="Дӯстдошта">♡</button></div></div>
     <div id="dvBody"></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="dvLearn">Ёд гирифтам ✓</button></div>
   </div>
@@ -138,7 +139,7 @@ h2{font-size:19px;margin:24px 0 10px}
 
 <!-- ============ TASBIH ============ -->
 <style>
-.tb{display:grid;place-items:center;margin:18px auto;width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pri) 70%,#fff),var(--pri));color:#fff;box-shadow:0 14px 40px rgba(15,59,70,.35),inset 0 0 0 10px rgba(224,181,95,.35);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tb{display:grid;place-items:center;margin:18px auto;width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 28%,#5a77bd,#1f2f5c 70%);color:#fff;box-shadow:0 16px 40px rgba(31,47,92,.4),inset 0 0 0 10px rgba(232,191,99,.45);-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .tb:active{transform:scale(.985)}
 .tb b{font-size:clamp(56px,16vw,84px);line-height:1}
 .tb span{font-size:15px;opacity:.85}
@@ -171,7 +172,7 @@ h2{font-size:19px;margin:24px 0 10px}
   <div class="row" style="margin-top:10px"><label class="row" style="gap:8px"><input type="checkbox" id="sTr" checked> Талаффуз</label><label class="row" style="gap:8px"><input type="checkbox" id="sTg" checked> Тарҷума</label></div>
   <label class="mute" for="sTheme" style="display:block;margin-top:10px">Мавзӯъ</label>
   <select id="sTheme"><option value="">Мисли телефон</option><option value="light">Равшан</option><option value="dark">Торик</option></select>
-  <p class="mute" style="margin-top:28px;text-align:center"><a href="#admin" id="adminLink" style="color:var(--mute)">Идоракунӣ</a></p>
+
 </section>
 
 <!-- ============ ADMIN ============ -->
@@ -271,6 +272,7 @@ function duaHTML(d,ev,opts={}){const ar=ev&&d.arM?d.arM:d.ar,tr=ev&&d.trM?d.trM:
   return`<div class="ar${opts.memo?' memo':''}">${arH}</div>${tr?`<div class="tr">${nl(tr)}</div>`:''}${tg?`<div class="tg">${nl(tg)}</div>`:''}
   ${d.fadl&&!opts.noFadl?`<div class="fadl"><b>Фазилат:</b> ${esc(d.fadl)}</div>`:''}
   ${opts.noMeta?'':`<div class="meta">${d.n>1?`<div><b>Шумор:</b> ${d.n} бор</div>`:''}${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div>`}`}
+const aud=d=>d.audio?`<audio class="player" controls preload="none" src="${esc(d.audio)}"></audio>`:'';
 function speak(t){try{if(!('speechSynthesis' in window)){toast('Садо дар ин браузер нест');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[۝۞ۚۖۗ]/g,' '));u.lang='ar-SA';const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 async function share(d){const txt=`${d.title}\n\n${d.ar}\n\n${d.tr||''}\n\n${d.tg||''}\n\n${d.src?'Манбаъ: '+d.src:''}\n${location.origin+location.pathname}`;
   try{if(navigator.share){await navigator.share({title:d.title,text:txt});return}}catch(e){return}
@@ -286,9 +288,9 @@ function renderHome(){
   $('#today').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
   const d=dailyDua(),C=$('#dayCard');
   if(!d){C.innerHTML='<div class="lab"><span>ДУОИ РӮЗ</span></div><h3>Ҳоло дуо илова нашудааст</h3><p class="tg">Дуоҳо аз бахши «Идоракунӣ» илова карда мешаванд.</p>'}
-  else{C.innerHTML=`<div class="lab"><span>ДУОИ РӮЗ</span><span>${esc(catName(d.cat))}</span></div><h3>${esc(d.title)}</h3>${duaHTML(d,false,{noMeta:true,noFadl:true})}${d.src?`<div class="src">${esc(d.src)}${d.grade?' · '+esc(d.grade):''}</div>`:''}
-    <div class="acts"><button class="btn learn" id="hLearn">${learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам'}</button><button class="ic ${fav.has(d.id)?'on':''}" id="hFav" aria-label="Дӯстдошта">♡</button><button class="ic" id="hSpk" aria-label="Хондан">🔊</button><button class="ic" id="hSh" aria-label="Мубодила">⤴</button><button class="ic" id="hOpen" aria-label="Кушодан">↗</button></div>`;
-    $('#hLearn').onclick=()=>{togLearn(d.id);renderHome()};$('#hFav').onclick=()=>{togFav(d.id);renderHome()};$('#hSpk').onclick=()=>speak(d.ar);$('#hSh').onclick=()=>share(d);$('#hOpen').onclick=()=>{go('duas');openDua(d.id)}}
+  else{C.innerHTML=`<div class="lab"><span>ДУОИ РӮЗ</span><span>${new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</span></div><h3>${esc(d.title)}</h3>${duaHTML(d,false,{noMeta:true,noFadl:true})}${d.src?`<div class="src">${esc(d.src)}${d.grade?' · '+esc(d.grade):''}</div>`:''}${aud(d)}
+    <div class="acts"><button class="btn learn" id="hLearn">${learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам'}</button><button class="ic ${fav.has(d.id)?'on':''}" id="hFav" aria-label="Дӯстдошта">♡</button><button class="ic" id="hSh" aria-label="Мубодила">⤴</button><button class="ic" id="hOpen" aria-label="Кушодан">↗</button></div>`;
+    $('#hLearn').onclick=()=>{togLearn(d.id);renderHome()};$('#hFav').onclick=()=>{togFav(d.id);renderHome()};$('#hSh').onclick=()=>share(d);$('#hOpen').onclick=()=>{go('duas');openDua(d.id)}}
   const ev=isEvening();$('#nowIc').textContent=ev?'☾':'☀';$('#nowT').textContent=ev?'Вақти азкори шом':'Вақти азкори субҳ';
   const L=adkList(ev?'m':'s');$('#nowS').textContent=L.length?`${L.length} зикр · тақрибан ${Math.max(3,Math.round(L.reduce((a,x)=>a+Math.min(x.n||1,100),0)/12))} дақиқа`:'Ҳоло зикр нест';
   $('#nowBtn').onclick=()=>{adkMode=ev?'m':'s';go('adhkar')};
@@ -311,7 +313,7 @@ function renderAdk(){
   const done=L.filter(x=>(st[x.id]??(x.n||1))===0).length;
   $('#adkBar').style.width=(done/L.length*100)+'%';$('#adkInfo').textContent=`${adkI+1} аз ${L.length} · ${done} тамом шуд`;
   $('#adkCard').innerHTML=`<div class="adk"><div class="t">${esc(d.title)}</div><button class="tapzone" id="tapz">${duaHTML(d,adkMode==='m',{noMeta:true})}</button>
-    <div class="counter"><div class="ring" style="--p:${(n-left)/n*100}%"><span>${left}</span></div><div class="mute">${left===0?'✓ Тамом':`аз ${n}`}</div></div>
+    ${aud(d)}<div class="counter"><div class="ring" style="--p:${(n-left)/n*100}%"><span>${left}</span></div><div class="mute">${left===0?'✓ Тамом':`аз ${n}`}</div></div>
     <div class="meta">${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div></div>`;
   $('#tapz').onclick=()=>{let l=st[d.id]??n;if(l>0){l--;st[d.id]=l;store('dq_adk',pruneAdk());try{navigator.vibrate&&navigator.vibrate(l?15:60)}catch(e){}}
     if(l===0&&adkI<L.length-1){setTimeout(()=>{adkI++;renderAdk()},350)}renderAdk()};
@@ -328,13 +330,13 @@ function renderList(){
   const q=$('#q').value.trim().toLowerCase();
   const L=items().filter(x=>(curCat==='all'||x.cat===curCat)&&(!q||[x.title,x.tg,x.tr,x.ar,catName(x.cat)].join(' ').toLowerCase().includes(q)));
   $('#dlTitle').textContent=curCat==='all'?'Дуоҳо':catName(curCat);
-  $('#list').innerHTML=L.length?L.map((x,i)=>`<button class="li" data-id="${esc(x.id)}"><span class="n">${i+1}</span><span class="x"><b>${esc(x.title)}</b><span class="ar">${esc(x.ar.split('\n')[0])}</span></span><span style="color:var(--gold)">${learned.has(x.id)?'✓':''}${fav.has(x.id)?' ♥':''}</span></button>`).join(''):'<div class="empty">Дуо ёфт нашуд.</div>';
+  $('#list').innerHTML=L.length?L.map((x,i)=>`<button class="li" data-id="${esc(x.id)}"><span class="n">${i+1}</span><span class="x"><b>${esc(x.title)}</b><span class="ar">${esc(x.ar.split('\n')[0])}</span></span><span style="color:var(--gold)">${x.audio?'♪ ':''}${learned.has(x.id)?'✓':''}${fav.has(x.id)?' ♥':''}</span></button>`).join(''):'<div class="empty">Дуо ёфт нашуд.</div>';
   $$('#list .li').forEach(b=>b.onclick=()=>openDua(b.dataset.id));
 }
 $('#q').oninput=renderList;
 function openDua(id){curDua=byId(id);if(!curDua)return;memo=false;$('#duaList').classList.add('hide');$('#duaView').classList.remove('hide');drawDua();scrollTo(0,0)}
 function drawDua(){const d=curDua;const ev=d.arM&&isEvening();
-  $('#dvBody').innerHTML=`<p class="mute" style="margin:0 0 4px">${esc(catName(d.cat))}</p><h1 style="font-size:24px">${esc(d.title)}</h1><div class="dua">${duaHTML(d,false,{memo})}${d.arM?`<details style="margin-top:12px"${ev?' open':''}><summary style="cursor:pointer;color:var(--pri);font-weight:600">Шакли шом</summary>${duaHTML({...d,ar:d.arM,tr:d.trM,tg:d.tgM,fadl:''},false,{noMeta:true})}</details>`:''}</div>`;
+  $('#dvBody').innerHTML=`<h1 style="font-size:24px">${esc(d.title)}</h1><div class="dua">${aud(d)}${duaHTML(d,false,{memo})}${d.arM?`<details style="margin-top:12px"${ev?' open':''}><summary style="cursor:pointer;color:var(--pri);font-weight:600">Шакли шом</summary>${duaHTML({...d,ar:d.arM,tr:d.trM,tg:d.tgM,fadl:''},false,{noMeta:true})}</details>`:''}</div>`;
   $('#dvFav').classList.toggle('on',fav.has(d.id));$('#dvMemo').classList.toggle('on',memo);
   $('#dvLearn').textContent=learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам';
   if(memo)$$('#dvBody .memo .w').forEach(w=>w.onclick=()=>w.classList.toggle('show'));
@@ -342,7 +344,7 @@ function drawDua(){const d=curDua;const ev=d.arM&&isEvening();
 $('#dvBack').onclick=()=>{$('#duaView').classList.add('hide');$('#duaList').classList.remove('hide');renderList()};
 $('#dvFav').onclick=()=>{togFav(curDua.id);drawDua()};$('#dvLearn').onclick=()=>{togLearn(curDua.id);drawDua()};
 $('#dvMemo').onclick=()=>{memo=!memo;drawDua();if(memo)toast('Калимаҳо пинҳон шуданд — аз ёд хонед, ба калима ангушт зада санҷед')};
-$('#dvSpeak').onclick=()=>speak(curDua.ar);$('#dvShare').onclick=()=>share(curDua);
+$('#dvShare').onclick=()=>share(curDua);
 $('#printCat').onclick=()=>{const L=items().filter(x=>curCat==='all'||x.cat===curCat);const t=curCat==='all'?'Дуоҳои саҳеҳ':catName(curCat);
   $('#printArea').innerHTML=`<h1>${esc(t)}</h1>`+L.map(d=>`<div class="pd"><b>${esc(d.title)}</b>${d.n>1?` <small>(${d.n} бор)</small>`:''}<div class="ar">${nl(d.ar)}</div><div class="tr">${nl(d.tr||'')}</div><div>${nl(d.tg||'')}</div><small>${esc(d.src||'')}${d.grade?' · '+esc(d.grade):''}</small></div>`).join('');
   setTimeout(()=>window.print(),100)};
@@ -428,6 +430,12 @@ let TOK=load('dq_tok',''),SUGG=null,admTab='mine',editId=null,saving=false;
 async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+TOK,...(opt.headers||{})}});return r}
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
 let pendingSave=null;
+const AUD_DIR=FILE.includes('/')?FILE.replace(/[^/]+$/,'')+'audio/':'audio/';
+function fileB64(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(f)})}
+async function uploadAudio(f,id){toast('Аудио бор мешавад…');const ext=(f.name.match(/\.([a-z0-9]{2,4})$/i)||[,'mp3'])[1].toLowerCase();
+  const name=id+'-'+Date.now().toString(36)+'.'+ext,path=AUD_DIR+name;const content=await fileB64(f);
+  const r=await gh('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Аудио: '+id,content,branch:'main'})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||r.status)}return 'audio/'+name}
 async function saveDB(msg){if(saving){pendingSave=msg;renderAdmin();return}saving=true;toast('Сабт мешавад…');
   try{let sha;const g=await gh('/contents/'+FILE+'?ref=main');if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('GitHub '+g.status);
     const body={message:msg||'Навсозии дуоҳо',content:b64(JSON.stringify(DB,null,1)),branch:'main'};if(sha)body.sha=sha;
@@ -476,6 +484,7 @@ function admEdit(d,isNew){editId=isNew||!d?null:d.id;d=d||{cat:DB.cats[0]?.id,n:
    ${f('grade','Дараҷа (агар дар китоб ёфт шавад)','Саҳеҳ (Бухорӣ)')}
    ${f('fadl','Фазилат (ихтиёрӣ)','',1)}
    <details ${d.arM?'open':''}><summary style="cursor:pointer;color:var(--pri)">Шакли шом (агар фарқ кунад)</summary><div style="display:grid;gap:10px;margin-top:8px">${f('arM','Арабӣ (шом)','',1,'ar')}${f('trM','Талаффуз (шом)','',1)}${f('tgM','Тарҷума (шом)','',1)}</div></details>
+   <label>Аудио (mp3 ё m4a, то 15 МБ)${d.audio?`<span class="row"><audio controls preload="none" src="${esc(d.audio)}" style="height:40px;flex:1"></audio><label class="row" style="gap:6px;color:var(--ink)"><input type="checkbox" id="f_noaud"> нест кардан</label></span>`:''}<input type="file" id="f_audio" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav"></label>
    <label class="row" style="gap:8px"><input type="checkbox" id="f_daily" ${d.daily!==false?'checked':''}> Дар «Дуои рӯз» нишон дода шавад</label>
    <div class="row"><button class="btn" type="submit">Сабт</button><button class="btn ghost" type="button" id="fCancel">Бекор</button></div></form>`;
   F.scrollIntoView({behavior:'smooth'});
@@ -485,8 +494,12 @@ function admEdit(d,isNew){editId=isNew||!d?null:d.id;d=d||{cat:DB.cats[0]?.id,n:
     if(!v('ar')||!v('title')){toast('Ном ва матни арабӣ лозим аст');return}
     const o={id:editId||d.id||('u'+Date.now().toString(36)),cat:v('cat'),title:v('title'),ar:v('ar'),tr:v('tr'),tg:v('tg'),n:Math.max(1,parseInt($('#f_n').value,10)||1),when:$('#f_when').value,src:v('src'),grade:v('grade'),fadl:v('fadl'),daily:$('#f_daily').checked};
     for(const k of['arM','trM','tgM'])if(v(k))o[k]=v(k);
-    const i=items().findIndex(x=>x.id===o.id);if(i>=0)DB.items[i]=o;else DB.items.push(o);
-    F.classList.add('hide');saveDB((i>=0?'Таҳрир: ':'Илова шуд: ')+o.title)};
+    if(d.audio&&!$('#f_noaud')?.checked)o.audio=d.audio;
+    const af=$('#f_audio').files[0];
+    const finish=()=>{const i=items().findIndex(x=>x.id===o.id);if(i>=0)DB.items[i]=o;else DB.items.push(o);F.classList.add('hide');saveDB((i>=0?'Таҳрир: ':'Илова шуд: ')+o.title)};
+    if(!af)return finish();
+    if(af.size>15*1024*1024){toast('Аудио аз 15 МБ калон аст');return}
+    uploadAudio(af,o.id).then(p=>{o.audio=p;finish()}).catch(e=>toast('Аудио бор нашуд: '+e.message))};
 }
 $('#admNew').onclick=()=>admEdit(null,true);
 $('#tokSave').onclick=async()=>{TOK=$('#tok').value.trim();$('#tokMsg').textContent='Санҷиш…';
