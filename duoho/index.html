@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Дуоҳои саҳеҳ</title>
+<meta name="description" content="Дуоҳо ва азкори саҳеҳ аз Қуръон ва суннат бо талаффуз ва тарҷумаи тоҷикӣ: азкори субҳ ва шом, дуоҳои ҳаррӯза, дуои рӯз ва тасбеҳ.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f3b46">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, reverent, uncluttered — a prayer book, not a dashboard
+   IDEA   a hand-bound book of adhkar: ivory pages, deep teal cloth, gold tooling
+   PICTURE the Arabic text of the day's dua, large, framed like an illuminated page
+   COLOUR ivory #fbf8f1 / deep teal #0f3b46 / gold #b8893a; night: ink #0c1417
+   TYPE   Amiri for Arabic, Noto Sans for Tajik Cyrillic; LAYOUT one column, bottom tabs */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0c1417);--card:light-dark(#ffffff,#132027);--soft:light-dark(#f3eee2,#17262e);--ink:light-dark(#18242a,#e9eef0);--mute:light-dark(#5f6b70,#93a3aa);--pri:light-dark(#0f3b46,#6cc3c9);--gold:light-dark(#a87a2c,#e0b55f);--line:light-dark(#e6dfcf,#24343c);--ok:light-dark(#1f7a4d,#62d39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl;text-align:right;line-height:2;font-size:var(--arfs,27px)}
+.tr{color:var(--pri);font-style:italic;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--pri);color:var(--bg);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--line)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;cursor:pointer;font-size:18px;color:var(--pri)}
+.ic.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+textarea{min-height:90px;resize:vertical}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+h2{font-size:19px;margin:24px 0 10px}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,16px)}
+.mute{color:var(--mute);font-size:14px}.hide{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chip.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<style>
+.hero{background:var(--pri);color:#f6f0e2;border-radius:24px;padding:22px 18px 18px;position:relative;overflow:hidden;margin-top:6px}
+.hero::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(224,181,95,.55);border-radius:18px;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='none' stroke='%23e0b55f' stroke-opacity='.13'/%3E%3C/svg%3E");background-size:40px}
+.hero>*{position:relative}
+.hero .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.02em;color:#e0b55f;font-weight:600}
+.hero h3{margin:6px 0 10px;font-size:19px;line-height:1.3}
+.hero .ar{color:#fffaf0;font-size:calc(var(--arfs,27px) + 2px)}
+.hero .tr{color:#bfe3e5}
+.hero .tg{color:#f1ebdd;margin-top:8px}
+.hero .src{font-size:13px;color:#e0b55f;margin-top:10px}
+.hero .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hero .ic{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#f6f0e2}
+.hero .ic.on{background:#e0b55f;color:#0f3b46;border-color:#e0b55f}
+.hero .learn{background:#e0b55f;color:#0f3b46}
+.now{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-top:14px;cursor:pointer;width:100%;text-align:start}
+.now .sun{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:26px;background:var(--soft)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.cat{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;min-height:92px}
+.cat .ico{font-size:22px;color:var(--gold)}
+.cat b{font-size:15px;line-height:1.3}
+</style>
+<section id="v-home" class="view wrap">
+  <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:4px">
+    <div><span class="mute" id="greet"></span><h1>Дуоҳои саҳеҳ</h1></div>
+    <span class="mute" id="today"></span>
+  </div>
+  <div class="hero" id="dayCard"></div>
+  <button class="now" id="nowBtn"><span class="sun" id="nowIc">☀</span><span><b id="nowT">Азкори субҳ</b><span class="mute" style="display:block" id="nowS"></span></span></button>
+  <h2>Бахшҳо</h2>
+  <div class="cats" id="homeCats"></div>
+  <p class="mute" style="margin-top:22px;text-align:center">Танҳо дуоҳо аз Қуръон ва суннати саҳеҳ, бо манбаъ.</p>
+</section>
+
+<!-- ============ ADHKAR ============ -->
+<style>
+.adk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:8px}
+.adk .t{font-weight:700;margin-bottom:6px}
+.tapzone{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+.counter{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--pri);background:conic-gradient(var(--gold) var(--p,0%),var(--soft) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+.ring span{position:relative;z-index:1}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.done{animation:pop .35s ease}@keyframes pop{50%{transform:scale(.98)}}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+</style>
+<section id="v-adhkar" class="view wrap hide">
+  <h1 id="adkTitle">Азкор</h1>
+  <div class="chips" id="adkTabs"></div>
+  <div class="prog"><i id="adkBar"></i></div><p class="mute" id="adkInfo"></p>
+  <div id="adkCard"></div>
+  <div class="nav2"><button class="btn ghost" id="adkPrev">← Пеш</button><button class="btn ghost" id="adkReset">Аз нав</button><button class="btn ghost" id="adkNext">Баъд →</button></div>
+  <p class="mute" style="text-align:center">Ба матн ангушт занед — шумор кам мешавад.</p>
+</section>
+
+<!-- ============ DUAS ============ -->
+<style>
+.list{display:grid;gap:10px}
+.li{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;width:100%}
+.li .n{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--pri);flex:none}
+.li .x{flex:1;min-width:0}.li .x b{display:block;line-height:1.35}
+.li .x .ar{font-size:19px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dua{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.dua .tg{margin-top:10px}
+.meta{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:grid;gap:4px}
+.meta b{color:var(--ink);font-weight:600}
+.grade{display:inline-block;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);font-weight:600;font-size:13px}
+.fadl{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.memo .w{color:transparent;background:var(--soft);border-radius:6px;cursor:pointer}
+.memo .w.show{color:inherit;background:none}
+</style>
+<section id="v-duas" class="view wrap hide">
+  <div id="duaList">
+    <h1 id="dlTitle">Дуоҳо</h1>
+    <input type="text" id="q" placeholder="Ҷустуҷӯ: хоб, сафар, ғам, борон…" style="margin:6px 0 10px">
+    <div class="chips" id="catChips"></div>
+    <div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn ghost sm" id="printCat">⎙ PDF / Чоп</button></div>
+    <div class="list" id="list"></div>
+  </div>
+  <div id="duaView" class="hide">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn ghost" id="dvBack">← Бозгашт</button>
+      <div class="row"><button class="ic" id="dvMemo" title="Ҳолати ёдгирӣ" aria-label="Ҳолати ёдгирӣ">◐</button><button class="ic" id="dvSpeak" aria-label="Хондан">🔊</button><button class="ic" id="dvShare" aria-label="Мубодила">⤴</button><button class="ic" id="dvFav" aria-label="Дӯстдошта">♡</button></div></div>
+    <div id="dvBody"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="dvLearn">Ёд гирифтам ✓</button></div>
+  </div>
+</section>
+
+<!-- ============ TASBIH ============ -->
+<style>
+.tb{display:grid;place-items:center;margin:18px auto;width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pri) 70%,#fff),var(--pri));color:#fff;box-shadow:0 14px 40px rgba(15,59,70,.35),inset 0 0 0 10px rgba(224,181,95,.35);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tb:active{transform:scale(.985)}
+.tb b{font-size:clamp(56px,16vw,84px);line-height:1}
+.tb span{font-size:15px;opacity:.85}
+</style>
+<section id="v-tasbih" class="view wrap hide">
+  <h1>Тасбеҳ</h1>
+  <div class="chips" id="tbChips"></div>
+  <div class="ar" id="tbAr" style="text-align:center;font-size:30px"></div>
+  <p class="tr" id="tbTr" style="text-align:center;margin:0"></p>
+  <button class="tb" id="tbBtn"><div style="text-align:center"><b id="tbN">0</b><br><span id="tbOf"></span></div></button>
+  <div class="row" style="justify-content:center"><select id="tbGoal" style="width:auto"><option value="33">33</option><option value="34">34</option><option value="100">100</option><option value="0">Бе ҳад</option></select><button class="btn ghost" id="tbReset">Сифр</button></div>
+  <p class="mute" style="text-align:center" id="tbTotal"></p>
+</section>
+
+<!-- ============ ME ============ -->
+<section id="v-me" class="view wrap hide">
+  <h1>Ман</h1>
+  <div class="row" style="gap:16px;margin:8px 0 4px"><div><b id="stLearn" style="font-size:26px">0</b><div class="mute">ёд гирифтам</div></div><div><b id="stFav" style="font-size:26px">0</b><div class="mute">дӯстдошта</div></div><div><b id="stAll" style="font-size:26px">0</b><div class="mute">ҳамаи дуоҳо</div></div></div>
+  <div class="prog"><i id="stBar"></i></div>
+  <h2>Дӯстдоштаҳо</h2><div class="list" id="favList"></div>
+  <h2>Маълумот</h2>
+  <div class="list">
+    <button class="li" data-info="adab"><span class="n">۱</span><span class="x"><b>Одоби дуо</b><span class="mute">Чӣ гуна дуо кунем</span></span></button>
+    <button class="li" data-info="times"><span class="n">۲</span><span class="x"><b>Вақтҳои иҷобати дуо</b><span class="mute">Кай дуо зудтар қабул мешавад</span></span></button>
+    <button class="li" data-info="warn"><span class="n">۳</span><span class="x"><b>Огоҳӣ</b><span class="mute">Дуоҳои беасос ва бидъат</span></span></button>
+  </div>
+  <h2>Танзимот</h2>
+  <label class="mute" for="sFont">Андозаи ҳарфи арабӣ: <b id="sFontV"></b></label>
+  <input type="range" id="sFont" min="20" max="44" style="width:100%;accent-color:var(--pri)">
+  <div class="row" style="margin-top:10px"><label class="row" style="gap:8px"><input type="checkbox" id="sTr" checked> Талаффуз</label><label class="row" style="gap:8px"><input type="checkbox" id="sTg" checked> Тарҷума</label></div>
+  <label class="mute" for="sTheme" style="display:block;margin-top:10px">Мавзӯъ</label>
+  <select id="sTheme"><option value="">Мисли телефон</option><option value="light">Равшан</option><option value="dark">Торик</option></select>
+  <p class="mute" style="margin-top:28px;text-align:center"><a href="#admin" id="adminLink" style="color:var(--mute)">Идоракунӣ</a></p>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<style>
+.adm .li{cursor:default}
+.adm .li .x .ar{font-size:18px}
+.adm form{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.adm label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.adm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;max-width:90vw}
+</style>
+<section id="v-admin" class="view wrap hide adm">
+  <div class="row" style="justify-content:space-between"><h1>Идоракунӣ</h1><a href="#" class="btn ghost sm">Баромадан</a></div>
+  <div id="admLogin">
+    <p class="mute">Барои сабти дуоҳо калиди GitHub (token) лозим аст. Он танҳо дар ҳамин дастгоҳ нигоҳ дошта мешавад.</p>
+    <details style="margin-bottom:10px"><summary style="cursor:pointer;color:var(--pri)">Калидро чӣ тавр гирам?</summary>
+      <ol class="mute" style="padding-left:20px"><li>github.com/settings/personal-access-tokens/new -ро кушоед.</li><li>Ном: «duo-admin», мӯҳлат: 1 сол.</li><li>Repository access → <b>Only select repositories</b> → <b>Arabictj</b>.</li><li>Permissions → Repository → <b>Contents: Read and write</b>.</li><li>Generate token → калидро нусха карда, ин ҷо гузоред.</li></ol></details>
+    <div class="row" style="flex-wrap:nowrap"><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off"><button class="btn" id="tokSave">Ворид</button></div>
+    <p class="mute" id="tokMsg"></p>
+  </div>
+  <div id="admMain" class="hide">
+    <div class="row" style="justify-content:space-between"><span class="mute" id="admStat"></span><button class="btn" id="admNew">+ Дуои нав</button></div>
+    <div class="chips" id="admTabs" style="margin-top:10px"><button class="chip on" data-t="mine">Дар сайт</button><button class="chip" data-t="sugg">Пешниҳодҳо</button><button class="chip" data-t="cats">Бахшҳо</button></div>
+    <div id="admBody"></div>
+    <div id="admForm" class="hide" style="margin-top:12px"></div>
+    <p class="mute" style="margin-top:16px">Пас аз «Сабт» тағйирот дар 1–5 дақиқа дар сайт пайдо мешавад.</p>
+  </div>
+</section>
+
+<!-- ============ SHEET / TABS ============ -->
+<style>
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+.sheet{position:fixed;inset:auto 0 0 0;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.2);padding:16px max(4vw,16px) calc(90px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;z-index:41}
+.sheet h2{margin-top:0}
+nav.tabs{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.tab{background:none;border:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mute);cursor:pointer}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--pri);font-weight:700}
+@media print{nav.tabs,.view,.sheet,.shade,.toast{display:none!important}#printArea{display:block!important}body{background:#fff;color:#000;padding:0}}
+#printArea{display:none;font-family:"Noto Sans",sans-serif;color:#000}
+#printArea h1{font-size:22px;text-align:center;margin:0 0 14px}
+#printArea .pd{break-inside:avoid;border-bottom:1px solid #ccc;padding:10px 0}
+#printArea .ar{font-size:22px;color:#000}#printArea .tr{color:#333}#printArea small{color:#555}
+</style>
+<div class="shade hide" id="shade"></div>
+<div class="sheet hide" id="sheet" role="dialog"><div class="row" style="justify-content:flex-end"><button class="ic" id="shClose" aria-label="Пӯшидан">✕</button></div><div id="shBody"></div></div>
+<div id="printArea"></div>
+<nav class="tabs">
+  <button class="tab on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Асосӣ</button>
+  <button class="tab" data-v="adhkar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Азкор</button>
+  <button class="tab" data-v="duas"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/></svg>Дуоҳо</button>
+  <button class="tab" data-v="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="7" cy="15" r="2"/><circle cx="7" cy="9" r="2"/></svg>Тасбеҳ</button>
+  <button class="tab" data-v="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Ман</button>
+</nav>
+
+<script>
+{
+const OWNER='ussoma',REPO='Arabictj',FILE='duoho/duas.json',LOCAL='duas.json';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const DEFAULT_CATS=[{id:'azkor',name:'Азкори субҳ ва шом',icon:'☀'},{id:'salah',name:'Пас аз намоз ва азон',icon:'🕌'},{id:'sleep',name:'Хоб ва бедоршавӣ',icon:'☾'},{id:'home',name:'Хона, масҷид ва таҳорат',icon:'⌂'},{id:'food',name:'Хӯрок, либос ва одоб',icon:'◍'},{id:'travel',name:'Сафар ва табиат',icon:'✈'},{id:'hard',name:'Ғам, беморӣ ва истихора',icon:'♡'},{id:'quran',name:'Дуоҳо аз Қуръон',icon:'۞'},{id:'nabawi',name:'Дуоҳои ҷомеи Паёмбар ﷺ',icon:'✦'},{id:'dhikr',name:'Зикрҳо ва фазилати онҳо',icon:'✧'}];
+let DB=load('dq_db',{cats:DEFAULT_CATS,items:[]});
+let fav=new Set(load('dq_fav',[])),learned=new Set(load('dq_learn',[]));
+let S=load('dq_set',{fs:27,tr:true,tg:true,theme:''});
+
+/* ---------- data ---------- */
+async function fetchDB(){
+  const urls=[`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${FILE}?t=${Date.now()}`,`${LOCAL}?t=${Date.now()}`];
+  for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();if(d&&Array.isArray(d.items)){DB=d;if(!DB.cats||!DB.cats.length)DB.cats=DEFAULT_CATS;store('dq_db',DB);return true}}catch(e){}}
+  return false}
+const catName=id=>(DB.cats.find(c=>c.id===id)||{}).name||'';
+const items=()=>DB.items||[];
+const byId=id=>items().find(x=>x.id===id);
+const isEvening=()=>{const h=new Date().getHours();return h>=15||h<3};
+
+/* ---------- settings ---------- */
+function applySet(){document.documentElement.style.setProperty('--arfs',S.fs+'px');if(S.theme)document.documentElement.dataset.theme=S.theme;else delete document.documentElement.dataset.theme;
+  document.body.classList.toggle('noTr',!S.tr);document.body.classList.toggle('noTg',!S.tg)}
+const st=document.createElement('style');st.textContent='.noTr .tr{display:none}.noTg .tg{display:none}';document.head.appendChild(st);
+applySet();
+
+/* ---------- navigation ---------- */
+function show(v){$$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));closeSheet();scrollTo(0,0)}
+function go(v){if(v!=='admin'&&location.hash==='#admin')history.replaceState(null,'',location.pathname);show(v);
+  if(v==='home')renderHome();if(v==='duas'){$('#duaView').classList.add('hide');$('#duaList').classList.remove('hide');renderList()}
+  if(v==='adhkar')renderAdk();if(v==='tasbih')renderTb();if(v==='me')renderMe();if(v==='admin')renderAdmin()}
+$$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin')go('admin');else if($('#v-admin').offsetParent!==null||!$('#v-admin').classList.contains('hide'))go('me')});
+
+/* ---------- dua rendering ---------- */
+function duaHTML(d,ev,opts={}){const ar=ev&&d.arM?d.arM:d.ar,tr=ev&&d.trM?d.trM:d.tr,tg=ev&&d.tgM?d.tgM:d.tg;
+  const arH=opts.memo?ar.split(/(\s+)/).map(w=>/\s/.test(w)?w:`<span class="w">${esc(w)}</span>`).join('').replace(/\n/g,'<br>'):nl(ar);
+  return`<div class="ar${opts.memo?' memo':''}">${arH}</div>${tr?`<div class="tr">${nl(tr)}</div>`:''}${tg?`<div class="tg">${nl(tg)}</div>`:''}
+  ${d.fadl&&!opts.noFadl?`<div class="fadl"><b>Фазилат:</b> ${esc(d.fadl)}</div>`:''}
+  ${opts.noMeta?'':`<div class="meta">${d.n>1?`<div><b>Шумор:</b> ${d.n} бор</div>`:''}${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div>`}`}
+function speak(t){try{if(!('speechSynthesis' in window)){toast('Садо дар ин браузер нест');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[۝۞ۚۖۗ]/g,' '));u.lang='ar-SA';const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+async function share(d){const txt=`${d.title}\n\n${d.ar}\n\n${d.tr||''}\n\n${d.tg||''}\n\n${d.src?'Манбаъ: '+d.src:''}\n${location.origin+location.pathname}`;
+  try{if(navigator.share){await navigator.share({title:d.title,text:txt});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(txt);toast('Матн нусха шуд')}catch(e){toast('Нусха нашуд')}}
+function togFav(id){fav.has(id)?fav.delete(id):fav.add(id);store('dq_fav',[...fav])}
+function togLearn(id){learned.has(id)?learned.delete(id):learned.add(id);store('dq_learn',[...learned])}
+
+/* ---------- home ---------- */
+function dayIndex(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
+function dailyDua(){const L=items().filter(x=>x.daily!==false);if(!L.length)return null;return L[dayIndex()%L.length]}
+function renderHome(){
+  const h=new Date().getHours();$('#greet').textContent=h<11?'Субҳ ба хайр':h<17?'Рӯз ба хайр':'Шом ба хайр';
+  $('#today').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  const d=dailyDua(),C=$('#dayCard');
+  if(!d){C.innerHTML='<div class="lab"><span>ДУОИ РӮЗ</span></div><h3>Ҳоло дуо илова нашудааст</h3><p class="tg">Дуоҳо аз бахши «Идоракунӣ» илова карда мешаванд.</p>'}
+  else{C.innerHTML=`<div class="lab"><span>ДУОИ РӮЗ</span><span>${esc(catName(d.cat))}</span></div><h3>${esc(d.title)}</h3>${duaHTML(d,false,{noMeta:true,noFadl:true})}${d.src?`<div class="src">${esc(d.src)}${d.grade?' · '+esc(d.grade):''}</div>`:''}
+    <div class="acts"><button class="btn learn" id="hLearn">${learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам'}</button><button class="ic ${fav.has(d.id)?'on':''}" id="hFav" aria-label="Дӯстдошта">♡</button><button class="ic" id="hSpk" aria-label="Хондан">🔊</button><button class="ic" id="hSh" aria-label="Мубодила">⤴</button><button class="ic" id="hOpen" aria-label="Кушодан">↗</button></div>`;
+    $('#hLearn').onclick=()=>{togLearn(d.id);renderHome()};$('#hFav').onclick=()=>{togFav(d.id);renderHome()};$('#hSpk').onclick=()=>speak(d.ar);$('#hSh').onclick=()=>share(d);$('#hOpen').onclick=()=>{go('duas');openDua(d.id)}}
+  const ev=isEvening();$('#nowIc').textContent=ev?'☾':'☀';$('#nowT').textContent=ev?'Вақти азкори шом':'Вақти азкори субҳ';
+  const L=adkList(ev?'m':'s');$('#nowS').textContent=L.length?`${L.length} зикр · тақрибан ${Math.max(3,Math.round(L.reduce((a,x)=>a+Math.min(x.n||1,100),0)/12))} дақиқа`:'Ҳоло зикр нест';
+  $('#nowBtn').onclick=()=>{adkMode=ev?'m':'s';go('adhkar')};
+  $('#homeCats').innerHTML=DB.cats.map(c=>{const n=items().filter(x=>x.cat===c.id).length;return`<button class="cat" data-c="${esc(c.id)}"><span class="ico">${esc(c.icon||'✦')}</span><b>${esc(c.name)}</b><span class="mute">${n} дуо</span></button>`}).join('');
+  $$('#homeCats .cat').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;go('duas')});
+}
+
+/* ---------- adhkar ---------- */
+let adkMode=isEvening()?'m':'s',adkI=0,adkLeft=load('dq_adk',{});
+const ADK=[['s','Субҳ'],['m','Шом'],['salah','Пас аз намоз'],['sleep','Пеш аз хоб']];
+function adkList(m){if(m==='s'||m==='m')return items().filter(x=>x.cat==='azkor'&&(x.when||'sm').includes(m));return items().filter(x=>x.cat===m)}
+function adkKey(){const d=new Date();return adkMode+':'+d.toDateString()}
+function renderAdk(){
+  $('#adkTabs').innerHTML=ADK.map(([k,n])=>`<button class="chip ${k===adkMode?'on':''}" data-k="${k}">${n}</button>`).join('');
+  $$('#adkTabs .chip').forEach(b=>b.onclick=()=>{adkMode=b.dataset.k;adkI=0;renderAdk()});
+  $('#adkTitle').textContent=adkMode==='s'?'Азкори субҳ':adkMode==='m'?'Азкори шом':adkMode==='salah'?'Азкори пас аз намоз':'Азкори пеш аз хоб';
+  const L=adkList(adkMode),K=adkKey(),st=adkLeft[K]||(adkLeft[K]={});
+  if(!L.length){$('#adkCard').innerHTML='<div class="empty">Ҳоло дар ин бахш зикр нест.</div>';$('#adkInfo').textContent='';$('#adkBar').style.width='0';return}
+  adkI=Math.max(0,Math.min(L.length-1,adkI));const d=L[adkI],n=d.n||1,left=st[d.id]??n;
+  const done=L.filter(x=>(st[x.id]??(x.n||1))===0).length;
+  $('#adkBar').style.width=(done/L.length*100)+'%';$('#adkInfo').textContent=`${adkI+1} аз ${L.length} · ${done} тамом шуд`;
+  $('#adkCard').innerHTML=`<div class="adk"><div class="t">${esc(d.title)}</div><button class="tapzone" id="tapz">${duaHTML(d,adkMode==='m',{noMeta:true})}</button>
+    <div class="counter"><div class="ring" style="--p:${(n-left)/n*100}%"><span>${left}</span></div><div class="mute">${left===0?'✓ Тамом':`аз ${n}`}</div></div>
+    <div class="meta">${d.src?`<div><b>Манбаъ:</b> ${esc(d.src)}</div>`:''}${d.grade?`<div><span class="grade">${esc(d.grade)}</span></div>`:''}</div></div>`;
+  $('#tapz').onclick=()=>{let l=st[d.id]??n;if(l>0){l--;st[d.id]=l;store('dq_adk',pruneAdk());try{navigator.vibrate&&navigator.vibrate(l?15:60)}catch(e){}}
+    if(l===0&&adkI<L.length-1){setTimeout(()=>{adkI++;renderAdk()},350)}renderAdk()};
+}
+function pruneAdk(){const today=new Date().toDateString();for(const k of Object.keys(adkLeft))if(!k.endsWith(today))delete adkLeft[k];return adkLeft}
+$('#adkPrev').onclick=()=>{adkI--;renderAdk()};$('#adkNext').onclick=()=>{adkI++;renderAdk()};
+$('#adkReset').onclick=()=>{delete adkLeft[adkKey()];store('dq_adk',adkLeft);adkI=0;renderAdk()};
+
+/* ---------- duas list ---------- */
+let curCat='all',curDua=null,memo=false;
+function renderList(){
+  $('#catChips').innerHTML=`<button class="chip ${curCat==='all'?'on':''}" data-c="all">Ҳама</button>`+DB.cats.map(c=>`<button class="chip ${c.id===curCat?'on':''}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+  $$('#catChips .chip').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;renderList()});
+  const q=$('#q').value.trim().toLowerCase();
+  const L=items().filter(x=>(curCat==='all'||x.cat===curCat)&&(!q||[x.title,x.tg,x.tr,x.ar,catName(x.cat)].join(' ').toLowerCase().includes(q)));
+  $('#dlTitle').textContent=curCat==='all'?'Дуоҳо':catName(curCat);
+  $('#list').innerHTML=L.length?L.map((x,i)=>`<button class="li" data-id="${esc(x.id)}"><span class="n">${i+1}</span><span class="x"><b>${esc(x.title)}</b><span class="ar">${esc(x.ar.split('\n')[0])}</span></span><span style="color:var(--gold)">${learned.has(x.id)?'✓':''}${fav.has(x.id)?' ♥':''}</span></button>`).join(''):'<div class="empty">Дуо ёфт нашуд.</div>';
+  $$('#list .li').forEach(b=>b.onclick=()=>openDua(b.dataset.id));
+}
+$('#q').oninput=renderList;
+function openDua(id){curDua=byId(id);if(!curDua)return;memo=false;$('#duaList').classList.add('hide');$('#duaView').classList.remove('hide');drawDua();scrollTo(0,0)}
+function drawDua(){const d=curDua;const ev=d.arM&&isEvening();
+  $('#dvBody').innerHTML=`<p class="mute" style="margin:0 0 4px">${esc(catName(d.cat))}</p><h1 style="font-size:24px">${esc(d.title)}</h1><div class="dua">${duaHTML(d,false,{memo})}${d.arM?`<details style="margin-top:12px"${ev?' open':''}><summary style="cursor:pointer;color:var(--pri);font-weight:600">Шакли шом</summary>${duaHTML({...d,ar:d.arM,tr:d.trM,tg:d.tgM,fadl:''},false,{noMeta:true})}</details>`:''}</div>`;
+  $('#dvFav').classList.toggle('on',fav.has(d.id));$('#dvMemo').classList.toggle('on',memo);
+  $('#dvLearn').textContent=learned.has(d.id)?'✓ Ёд гирифтам':'Ёд гирифтам';
+  if(memo)$$('#dvBody .memo .w').forEach(w=>w.onclick=()=>w.classList.toggle('show'));
+}
+$('#dvBack').onclick=()=>{$('#duaView').classList.add('hide');$('#duaList').classList.remove('hide');renderList()};
+$('#dvFav').onclick=()=>{togFav(curDua.id);drawDua()};$('#dvLearn').onclick=()=>{togLearn(curDua.id);drawDua()};
+$('#dvMemo').onclick=()=>{memo=!memo;drawDua();if(memo)toast('Калимаҳо пинҳон шуданд — аз ёд хонед, ба калима ангушт зада санҷед')};
+$('#dvSpeak').onclick=()=>speak(curDua.ar);$('#dvShare').onclick=()=>share(curDua);
+$('#printCat').onclick=()=>{const L=items().filter(x=>curCat==='all'||x.cat===curCat);const t=curCat==='all'?'Дуоҳои саҳеҳ':catName(curCat);
+  $('#printArea').innerHTML=`<h1>${esc(t)}</h1>`+L.map(d=>`<div class="pd"><b>${esc(d.title)}</b>${d.n>1?` <small>(${d.n} бор)</small>`:''}<div class="ar">${nl(d.ar)}</div><div class="tr">${nl(d.tr||'')}</div><div>${nl(d.tg||'')}</div><small>${esc(d.src||'')}${d.grade?' · '+esc(d.grade):''}</small></div>`).join('');
+  setTimeout(()=>window.print(),100)};
+
+/* ---------- tasbih ---------- */
+const TB=[['سُبْحَانَ اللَّهِ','Субҳаналлоҳ'],['الْحَمْدُ لِلَّهِ','Алҳамдулиллоҳ'],['اللَّهُ أَكْبَرُ','Аллоҳу акбар'],['لَا إِلَٰهَ إِلَّا اللَّهُ','Ло илоҳа иллаллоҳ'],['أَسْتَغْفِرُ اللَّهَ','Астағфируллоҳ'],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','Субҳаналлоҳи ва би ҳамдиҳ'],['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','Ло ҳавла ва ло қуввата илло биллоҳ']];
+let TBs=load('dq_tb',{i:0,n:0,goal:33,total:0});
+function renderTb(){$('#tbChips').innerHTML=TB.map((t,i)=>`<button class="chip ${i===TBs.i?'on':''}" data-i="${i}">${esc(t[1])}</button>`).join('');
+  $$('#tbChips .chip').forEach(b=>b.onclick=()=>{TBs.i=+b.dataset.i;TBs.n=0;store('dq_tb',TBs);renderTb()});
+  $('#tbAr').textContent=TB[TBs.i][0];$('#tbTr').textContent=TB[TBs.i][1];$('#tbN').textContent=TBs.n;$('#tbOf').textContent=TBs.goal?'аз '+TBs.goal:'';
+  $('#tbGoal').value=String(TBs.goal);$('#tbTotal').textContent='Ҳамагӣ имрӯз: '+TBs.total}
+$('#tbBtn').onclick=()=>{TBs.n++;TBs.total++;if(TBs.goal&&TBs.n>=TBs.goal){try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}toast('✓ '+TBs.goal+' бор');TBs.n=0}else{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}store('dq_tb',TBs);renderTb()};
+$('#tbGoal').onchange=e=>{TBs.goal=+e.target.value;TBs.n=0;store('dq_tb',TBs);renderTb()};
+$('#tbReset').onclick=()=>{TBs.n=0;store('dq_tb',TBs);renderTb()};
+{const day=new Date().toDateString();if(TBs.day!==day){TBs.day=day;TBs.total=0;store('dq_tb',TBs)}}
+
+/* ---------- me ---------- */
+const INFO={adab:['Одоби дуо',`• Дуоро бо ситоиши Аллоҳ ва дуруд бар Паёмбар ﷺ оғоз кунед.
+• Бо ихлос, дили ҳозир ва яқин ба иҷобат дуо кунед.
+• Дар дуо исрор кунед ва шитоб накунед: нагӯед «дуо кардам, қабул нашуд».
+• Ризқи ҳалол ва дурӣ аз гуноҳ сабаби қабули дуост.
+• Дастҳоро бардоштан ва рӯ ба қибла будан аз одоби дуост.
+• Дуо бо паст овоз ва фурӯтанӣ: «Парвардигоратонро бо зорӣ ва пинҳонӣ бихонед» (Аъроф 7:55).`],
+ times:['Вақтҳои иҷобати дуо',`• Сеяки охири шаб, вақте Аллоҳ ба осмони дунё нузул мекунад (Бухорӣ ва Муслим).
+• Дар саҷда: «Наздиктарин ҳолати банда ба Парвардигораш дар саҷда аст» (Муслим).
+• Байни азон ва иқомат.
+• Соате дар рӯзи ҷумъа.
+• Дуои рӯзадор ва дуои мусофир.
+• Дуои мусалмон барои бародараш дар ғоибии ӯ (Муслим).`],
+ warn:['Огоҳӣ',`• Дуоҳо ва вирдҳое, ки дар Қуръон ва суннати саҳеҳ асос надоранд, бо фазилатҳои сохта паҳн мешаванд. Ба онҳо эътимод накунед.
+• Дуо ибодат аст ва танҳо ба Аллоҳ равона мешавад: аз мурдагон, авлиё ва ғайра дуо ва мадад хостан ширк аст.
+• Шумораи муайян ва вақти муайянро танҳо вақте риоя кунед, ки дар ҳадиси саҳеҳ омада бошад.
+• Пеш аз паҳн кардани ҳар дуо манбаъи онро бипурсед.`]};
+function renderMe(){$('#stLearn').textContent=learned.size;$('#stFav').textContent=fav.size;$('#stAll').textContent=items().length;
+  $('#stBar').style.width=(items().length?learned.size/items().length*100:0)+'%';
+  const F=items().filter(x=>fav.has(x.id));
+  $('#favList').innerHTML=F.length?F.map(x=>`<button class="li" data-id="${esc(x.id)}"><span class="n">♥</span><span class="x"><b>${esc(x.title)}</b><span class="ar">${esc(x.ar.split('\n')[0])}</span></span></button>`).join(''):'<p class="mute">Ҳоло нест. Дар дуо ♡-ро пахш кунед.</p>';
+  $$('#favList .li').forEach(b=>b.onclick=()=>{go('duas');openDua(b.dataset.id)});
+  $('#sFont').value=S.fs;$('#sFontV').textContent=S.fs+'px';$('#sTr').checked=S.tr;$('#sTg').checked=S.tg;$('#sTheme').value=S.theme||''}
+$$('[data-info]').forEach(b=>b.onclick=()=>{const[t,x]=INFO[b.dataset.info];openSheet(`<h2>${esc(t)}</h2><div style="white-space:pre-line;line-height:1.8">${esc(x)}</div>`)});
+$('#sFont').oninput=e=>{S.fs=+e.target.value;$('#sFontV').textContent=S.fs+'px';store('dq_set',S);applySet()};
+$('#sTr').onchange=e=>{S.tr=e.target.checked;store('dq_set',S);applySet()};$('#sTg').onchange=e=>{S.tg=e.target.checked;store('dq_set',S);applySet()};
+$('#sTheme').onchange=e=>{S.theme=e.target.value;store('dq_set',S);applySet()};
+function openSheet(h){$('#shBody').innerHTML=h;$('#sheet').classList.remove('hide');$('#shade').classList.remove('hide')}
+function closeSheet(){$('#sheet').classList.add('hide');$('#shade').classList.add('hide')}
+$('#shClose').onclick=closeSheet;$('#shade').onclick=closeSheet;
+
+/* ---------- auto transliteration (Arabic with harakat → Tajik Cyrillic) ---------- */
+function translit(ar){
+  const L={'ب':'б','ت':'т','ث':'с','ج':'ҷ','ح':'ҳ','خ':'х','د':'д','ذ':'з','ر':'р','ز':'з','س':'с','ش':'ш','ص':'с','ض':'з','ط':'т','ظ':'з','ع':'ъ','غ':'ғ','ف':'ф','ق':'қ','ك':'к','ل':'л','م':'м','ن':'н','ه':'ҳ','ء':'ъ','أ':'ъ','إ':'ъ','ؤ':'ъ','ئ':'ъ','ة':'т','و':'в','ي':'й','ى':'о','آ':'ъо'};
+  const M=/[\u064B-\u0652\u0670]/,V=/[\u064E\u0650\u064F]/;
+  const word=w=>{let out='';const ch=[...w];
+    for(let i=0;i<ch.length;i++){const c=ch[i];if(M.test(c))continue;
+      let marks='',j=i+1;while(j<ch.length&&M.test(ch[j]))marks+=ch[j++];
+      let pm='',k=i-1;while(k>=0&&M.test(ch[k]))pm=ch[k--]+pm;
+      if(!/[\u0621-\u064A]/.test(c)){out+=c;continue}
+      if(c==='ا'||c==='ٱ'){
+        if(ch[i+1]==='ل'&&!V.test(marks)){let q=i+2,lm='';while(q<ch.length&&M.test(ch[q]))lm+=ch[q++];let q2=q+1,nm='';while(q2<ch.length&&M.test(ch[q2]))nm+=ch[q2++];
+          if(!V.test(lm)&&q<ch.length){out+=(i===0?'\u0002':'')+(nm.includes('\u0651')?'\u0003':'л-');i=q-1;continue}}
+        if(i===0){out+=marks.includes('\u0650')?'и':marks.includes('\u064F')?'у':'а';continue}
+        out+=(pm.includes('\u064E')||!pm)?'о':'';if(marks.includes('\u064B'))out+='н';continue}
+      if(c==='ى'){out+='о';continue}
+      if(c==='و'&&pm.includes('\u064F')&&!/[\u064E\u0650\u064F\u0651]/.test(marks)){out+='у';continue}
+      if(c==='ي'&&pm.includes('\u0650')&&!/[\u064E\u0650\u064F\u0651]/.test(marks)){out+='ӣ';continue}
+      let t=L[c]||'';if(c==='ة'&&!/[\u064E\u0650\u064F\u064B\u064C\u064D]/.test(marks))t='';
+      let sun=false;if(out.endsWith('\u0003')){out=out.slice(0,-1)+t+'-';sun=true}
+      out+=t;if(marks.includes('\u0651')&&!sun)out+=t;
+      if(marks.includes('\u064E'))out+='а';else if(marks.includes('\u0650'))out+='и';else if(marks.includes('\u064F'))out+='у';
+      else if(marks.includes('\u064B'))out+='ан';else if(marks.includes('\u064D'))out+='ин';else if(marks.includes('\u064C'))out+='ун';else if(marks.includes('\u0670'))out+='о'}
+    if(/^[أإءآ]/.test(w))out=out.replace(/^ъ/,'');
+    return out.replace(/иӣ/g,'ӣ').replace(/ао/g,'о').replace(/уу(?=[^у]|$)/g,'у').replace(/иӣ/g,'ӣ')};
+  return ar.split('\n').map(line=>{
+    line=line.replace(/[۝۞ۚۖۗۛۜ،]/g,' , ').replace(/لِلَّهِ/g,'лиллоҳи').replace(/(?:ٱ|ا)للَّ?ٰ?ه([\u064E\u0650\u064F]?)/g,(m,v)=>'\u0002Аллоҳ'+(v==='\u0650'?'и':v==='\u064F'?'у':v==='\u064E'?'а':''));
+    const ws=line.split(/\s+/).filter(Boolean).map(word);
+    let res='';ws.forEach((w,i)=>{if(w.startsWith('\u0002')&&i>0&&!/[,،.]$/.test(res)){w=w.slice(1);if(w.startsWith('Аллоҳ'))w='ллоҳ'+w.slice(5);res=res.replace(/ӣ$/,'и').replace(/о$/,'а').replace(/у$/,'у')+w}else res+=(res?' ':'')+w.replace('\u0002','').replace(/^л-/,'Ал-')});
+    res=res.replace(/([аиу])\u0002?Аллоҳ/g,'$1ллоҳ').replace(/\u0002/g,'').replace(/\s*,\s*/g,', ').replace(/,\s*$/,'');
+    res=res.replace(/йа/g,'я').replace(/йу/g,'ю').replace(/йо/g,'ё').replace(/ъа/g,'ъа');
+    res=res.replace(/(\S+?)(?:ун|ин|у|и|а)(?=(?:,|$))/g,(m,b)=>b).replace(/ан(?=,|$)/,'о');
+    return res.replace(/^./,m=>m.toUpperCase())}).join('\n')}
+
+/* ---------- admin ---------- */
+let TOK=load('dq_tok',''),SUGG=null,admTab='mine',editId=null,saving=false;
+async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+TOK,...(opt.headers||{})}});return r}
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+let pendingSave=null;
+async function saveDB(msg){if(saving){pendingSave=msg;renderAdmin();return}saving=true;toast('Сабт мешавад…');
+  try{let sha;const g=await gh('/contents/'+FILE+'?ref=main');if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('GitHub '+g.status);
+    const body={message:msg||'Навсозии дуоҳо',content:b64(JSON.stringify(DB,null,1)),branch:'main'};if(sha)body.sha=sha;
+    const r=await gh('/contents/'+FILE,{method:'PUT',body:JSON.stringify(body)});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||r.status)}
+    store('dq_db',DB);toast('✓ Сабт шуд. Дар сайт пас аз 1–5 дақиқа пайдо мешавад.')}
+  catch(e){toast('Хато: '+e.message)}saving=false;if(pendingSave){const m=pendingSave;pendingSave=null;return saveDB(m)}renderAdmin()}
+async function renderAdmin(){show('admin');
+  if(!TOK){$('#admLogin').classList.remove('hide');$('#admMain').classList.add('hide');return}
+  $('#admLogin').classList.add('hide');$('#admMain').classList.remove('hide');
+  $('#admStat').textContent=`${items().length} дуо дар сайт`;
+  $$('#admTabs .chip').forEach(b=>{b.classList.toggle('on',b.dataset.t===admTab);b.onclick=()=>{admTab=b.dataset.t;$('#admForm').classList.add('hide');renderAdmin()}});
+  const B=$('#admBody');
+  if(admTab==='mine'){B.innerHTML=items().length?`<div class="list" style="margin-top:8px">${DB.cats.map(c=>{const L=items().filter(x=>x.cat===c.id);return L.length?`<h2 style="margin:14px 0 4px;font-size:16px">${esc(c.name)} (${L.length})</h2>`+L.map(x=>admRow(x,true)).join(''):''}).join('')}</div>`:'<div class="empty" style="margin-top:10px">Ҳоло дар сайт дуо нест. Аз «Пешниҳодҳо» интихоб кунед ё «+ Дуои нав» созед.</div>';bindAdmRows()}
+  else if(admTab==='sugg'){if(!SUGG){B.innerHTML='<p class="mute">Бор шуда истодааст…</p>';try{SUGG=await (await fetch('suggestions.json')).json()}catch(e){B.innerHTML='<p class="mute">Бор нашуд.</p>';return}}
+    const have=new Set(items().map(x=>x.id));const L=SUGG.items.filter(x=>!have.has(x.id));
+    B.innerHTML=`<p class="mute">Ин дуоҳоро ман дар китобҳои ҳадис санҷидам. Ҳар кадомашро хонед ва агар розӣ бошед, қабул кунед. ${L.length} пешниҳод монд.</p>`+(L.length>1?`<div class="row" style="margin-bottom:8px"><select id="sgCat" style="width:auto"><option value="">Ҳамаи бахшҳо</option>${SUGG.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>`:'')+`<div class="list" id="sgList"></div>`;
+    const draw=()=>{const cf=$('#sgCat')?.value||'';$('#sgList').innerHTML=L.filter(x=>!cf||x.cat===cf).map(x=>admRow(x,false)).join('')||'<p class="mute">Ҳамааш қабул шуд.</p>';bindAdmRows()};
+    if($('#sgCat'))$('#sgCat').onchange=draw;draw()}
+  else{B.innerHTML=`<div class="list" style="margin-top:8px">${DB.cats.map((c,i)=>`<div class="li"><span class="n">${esc(c.icon||'✦')}</span><span class="x"><input type="text" value="${esc(c.name)}" data-ci="${i}"></span><button class="btn ghost sm" data-cdel="${i}">✕</button></div>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="catAdd">+ Бахши нав</button><button class="btn" id="catSave">Сабт</button></div>`;
+    $$('[data-ci]').forEach(inp=>inp.onchange=()=>{DB.cats[+inp.dataset.ci].name=inp.value.trim()});
+    $$('[data-cdel]').forEach(b=>b.onclick=()=>{const c=DB.cats[+b.dataset.cdel];if(items().some(x=>x.cat===c.id)){toast('Аввал дуоҳои ин бахшро гузаронед');return}DB.cats.splice(+b.dataset.cdel,1);renderAdmin()});
+    $('#catAdd').onclick=()=>{DB.cats.push({id:'c'+Date.now().toString(36),name:'Бахши нав',icon:'✦'});renderAdmin()};
+    $('#catSave').onclick=()=>saveDB('Бахшҳо навсозӣ шуданд')}
+}
+function admRow(x,mine){return`<div class="li"><span class="x"><b>${esc(x.title)}</b><span class="ar">${esc(x.ar.split('\n')[0])}</span><span class="mute">${esc(x.src||'')}${x.grade?' · '+esc(x.grade):''}</span></span>
+  <span class="row" style="flex-wrap:nowrap">${mine?`<button class="btn ghost sm" data-ed="${esc(x.id)}">Таҳрир</button><button class="btn ghost sm" data-del="${esc(x.id)}">✕</button>`:`<button class="btn ghost sm" data-view="${esc(x.id)}">Дидан</button><button class="btn sm" data-acc="${esc(x.id)}">+ Қабул</button>`}</span></div>`}
+function bindAdmRows(){
+  $$('[data-ed]').forEach(b=>b.onclick=()=>admEdit(byId(b.dataset.ed)));
+  $$('[data-del]').forEach(b=>b.onclick=()=>{const d=byId(b.dataset.del);if(b.dataset.sure){DB.items=items().filter(x=>x!==d);saveDB('Нест карда шуд: '+d.title)}else{b.dataset.sure=1;b.textContent='Нест? ✓'}});
+  $$('[data-acc]').forEach(b=>b.onclick=()=>{const s=SUGG.items.find(x=>x.id===b.dataset.acc);if(!DB.cats.some(c=>c.id===s.cat)){const c=SUGG.cats.find(c=>c.id===s.cat);if(c)DB.cats.push(c)}DB.items.push(JSON.parse(JSON.stringify(s)));saveDB('Илова шуд: '+s.title)});
+  $$('[data-view]').forEach(b=>b.onclick=()=>{const s=SUGG.items.find(x=>x.id===b.dataset.view);openSheet(`<h2>${esc(s.title)}</h2><div class="dua">${duaHTML(s,false)}${s.arM?`<h3>Шакли шом</h3>${duaHTML({...s,ar:s.arM,tr:s.trM,tg:s.tgM,fadl:''},false,{noMeta:true})}`:''}</div><div class="row" style="margin-top:12px"><button class="btn" id="svAcc">+ Қабул</button><button class="btn ghost" id="svEd">Таҳрир ва қабул</button></div>`);
+    $('#svAcc').onclick=()=>{closeSheet();document.querySelector(`[data-acc="${s.id}"]`).click()};$('#svEd').onclick=()=>{closeSheet();admEdit(JSON.parse(JSON.stringify(s)),true)}});
+}
+function admEdit(d,isNew){editId=isNew||!d?null:d.id;d=d||{cat:DB.cats[0]?.id,n:1,daily:true};const F=$('#admForm');F.classList.remove('hide');
+  const f=(k,l,ph,ta,cls)=>`<label>${l}${ta?`<textarea id="f_${k}" class="${cls||''}" placeholder="${esc(ph||'')}">${esc(d[k]||'')}</textarea>`:`<input type="text" id="f_${k}" class="${cls||''}" value="${esc(d[k]||'')}" placeholder="${esc(ph||'')}">`}</label>`;
+  F.innerHTML=`<form id="dForm"><h2 style="margin:0">${editId?'Таҳрири дуо':'Дуои нав'}</h2>
+   <label>Бахш<select id="f_cat">${DB.cats.map(c=>`<option value="${esc(c.id)}" ${c.id===d.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+   ${f('title','Ном (сарлавҳа)','Масалан: Пеш аз хоб')}
+   ${f('ar','Матни арабӣ (бо ҳаракот)','…اللَّهُمَّ',1,'ar')}
+   <div class="row"><button type="button" class="btn ghost sm" id="autoTr">Талаффузи худкор аз матни арабӣ</button><span class="mute">баъд санҷед ва ислоҳ кунед</span></div>
+   ${f('tr','Талаффуз (кириллӣ)','Аллоҳумма…',1)}
+   ${f('tg','Тарҷумаи тоҷикӣ','Бор Худоё…',1)}
+   <div class="two"><label>Шумор (чанд бор)<input type="number" id="f_n" min="1" value="${esc(d.n||1)}"></label><label>Вақт (барои азкор)<select id="f_when"><option value="sm" ${d.when==='sm'||!d.when?'selected':''}>Субҳ ва шом</option><option value="s" ${d.when==='s'?'selected':''}>Танҳо субҳ</option><option value="m" ${d.when==='m'?'selected':''}>Танҳо шом</option></select></label></div>
+   ${f('src','Манбаъ','Бухорӣ 6306, Муслим 2723 ё Қуръон, Бақара 2:201')}
+   ${f('grade','Дараҷа (агар дар китоб ёфт шавад)','Саҳеҳ (Бухорӣ)')}
+   ${f('fadl','Фазилат (ихтиёрӣ)','',1)}
+   <details ${d.arM?'open':''}><summary style="cursor:pointer;color:var(--pri)">Шакли шом (агар фарқ кунад)</summary><div style="display:grid;gap:10px;margin-top:8px">${f('arM','Арабӣ (шом)','',1,'ar')}${f('trM','Талаффуз (шом)','',1)}${f('tgM','Тарҷума (шом)','',1)}</div></details>
+   <label class="row" style="gap:8px"><input type="checkbox" id="f_daily" ${d.daily!==false?'checked':''}> Дар «Дуои рӯз» нишон дода шавад</label>
+   <div class="row"><button class="btn" type="submit">Сабт</button><button class="btn ghost" type="button" id="fCancel">Бекор</button></div></form>`;
+  F.scrollIntoView({behavior:'smooth'});
+  $('#autoTr').onclick=()=>{$('#f_tr').value=translit($('#f_ar').value);if($('#f_arM').value)$('#f_trM').value=translit($('#f_arM').value)};
+  $('#fCancel').onclick=()=>{F.classList.add('hide')};
+  $('#dForm').onsubmit=e=>{e.preventDefault();const v=k=>$('#f_'+k).value.trim();
+    if(!v('ar')||!v('title')){toast('Ном ва матни арабӣ лозим аст');return}
+    const o={id:editId||d.id||('u'+Date.now().toString(36)),cat:v('cat'),title:v('title'),ar:v('ar'),tr:v('tr'),tg:v('tg'),n:Math.max(1,parseInt($('#f_n').value,10)||1),when:$('#f_when').value,src:v('src'),grade:v('grade'),fadl:v('fadl'),daily:$('#f_daily').checked};
+    for(const k of['arM','trM','tgM'])if(v(k))o[k]=v(k);
+    const i=items().findIndex(x=>x.id===o.id);if(i>=0)DB.items[i]=o;else DB.items.push(o);
+    F.classList.add('hide');saveDB((i>=0?'Таҳрир: ':'Илова шуд: ')+o.title)};
+}
+$('#admNew').onclick=()=>admEdit(null,true);
+$('#tokSave').onclick=async()=>{TOK=$('#tok').value.trim();$('#tokMsg').textContent='Санҷиш…';
+  try{const r=await gh('');const j=await r.json();if(r.ok&&j.permissions&&j.permissions.push){store('dq_tok',TOK);$('#tok').value='';renderAdmin()}else{$('#tokMsg').textContent='Калид нодуруст аст ё иҷозати «Contents: Read and write» надорад.';TOK=''}}
+  catch(e){$('#tokMsg').textContent='Пайваст нашуд.';TOK=''}};
+document.querySelector('#v-admin a.btn').onclick=e=>{e.preventDefault();if(e.shiftKey){store('dq_tok','');TOK=''}history.replaceState(null,'',location.pathname);go('me')};
+
+/* ---------- start ---------- */
+if(location.hash==='#admin')go('admin');else renderHome();
+fetchDB().then(ok=>{if(!ok)return;const v=$$('.view').find(s=>!s.classList.contains('hide'))?.id.slice(2);if(v==='home')renderHome();else if(v==='duas'&&$('#duaView').classList.contains('hide'))renderList();else if(v==='admin')renderAdmin();else if(v==='adhkar')renderAdk()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
